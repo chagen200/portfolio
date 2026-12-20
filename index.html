@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chase Hagen — Applied AI &amp; Systems Engineer</title>
+<style>
+  :root{
+    --ink:#0d1013;
+    --panel:#12161b;
+    --panel-2:#161b21;
+    --line:#242b33;
+    --parch:#e8e2d4;
+    --muted:#9aa3ad;
+    --dim:#6b7480;
+    --brass:#c8a24a;
+    --brass-soft:#8f7134;
+    --teal:#5fb3a1;
+    --mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,monospace;
+    --serif:ui-serif,"Iowan Old Style",Georgia,"Times New Roman",serif;
+    --sans:system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--parch);font-family:var(--sans);line-height:1.6;font-size:16px}
+  ::selection{background:var(--brass);color:var(--ink)}
+  a{color:var(--brass);text-decoration:none;border-bottom:1px solid var(--brass-soft)}
+  a:hover{color:#e5c87e}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 28px}
+
+  nav{position:sticky;top:0;z-index:10;background:rgba(13,16,19,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+  .nav-name{font-family:var(--serif);font-size:17px;letter-spacing:.02em}
+  .nav-links{display:flex;gap:22px;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+  .nav-links a{border:none;color:var(--muted)}
+  .nav-links a:hover{color:var(--brass)}
+
+  header.hero{padding:96px 0 64px;border-bottom:1px solid var(--line)}
+  .kicker{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin-bottom:20px}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,6vw,64px);line-height:1.05;letter-spacing:-.01em;max-width:16ch}
+  .lede{margin-top:24px;max-width:62ch;font-size:18px;color:var(--muted)}
+  .lede strong{color:var(--parch);font-weight:600}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:36px;font-family:var(--mono);font-size:13px;color:var(--dim)}
+  .hero-meta span::before{content:"";display:inline-block;width:6px;height:6px;background:var(--brass);margin-right:9px;vertical-align:2px}
+
+  section{padding:72px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:44px}
+  .sec-num{font-family:var(--mono);font-size:13px;color:var(--brass)}
+  h2{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.4vw,34px);letter-spacing:-.01em}
+  .sec-note{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--dim);text-align:right}
+
+  .project{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;padding:44px 0;border-top:1px solid var(--line)}
+  .project:first-of-type{border-top:none;padding-top:0}
+  .p-kicker{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+  .project h3{font-family:var(--serif);font-weight:600;font-size:25px;letter-spacing:-.01em;margin-bottom:12px}
+  .project p{color:var(--muted);font-size:15.5px;max-width:56ch}
+  .facts{list-style:none;margin-top:18px;display:grid;gap:9px}
+  .facts li{font-size:14.5px;color:var(--muted);padding-left:20px;position:relative}
+  .facts li::before{content:"—";position:absolute;left:0;color:var(--brass-soft)}
+  .facts b{color:var(--parch);font-weight:600}
+  .stack{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+  .chip{font-family:var(--mono);font-size:11.5px;letter-spacing:.03em;color:var(--muted);border:1px solid var(--line);border-radius:2px;padding:3px 9px;background:var(--panel)}
+  .term{font-family:var(--mono);font-size:12.5px;line-height:1.65;color:#9fe8c9;background:#0c1410;border:1px solid var(--line);border-radius:6px;padding:14px 16px;overflow-x:auto;white-space:pre;margin:16px 0 0;max-width:780px}
+  .shot{border:1px solid var(--line);border-radius:2px;overflow:hidden;background:var(--panel);align-self:start}
+  .shot img{display:block;width:100%;height:auto}
+  .shot figcaption{font-family:var(--mono);font-size:11.5px;color:var(--dim);padding:9px 12px;border-top:1px solid var(--line)}
+  .project.text-only{grid-template-columns:1fr}
+  .project.text-only .facts{grid-template-columns:repeat(2,1fr);max-width:900px}
+  @media (max-width:820px){.project.text-only .facts{grid-template-columns:1fr}}
+  .shot.double{display:grid;gap:12px;border:none;background:none}
+  .shot.double figure{border:1px solid var(--line);border-radius:2px;overflow:hidden}
+
+  .timeline{display:grid;gap:0}
+  .job{display:grid;grid-template-columns:190px 1fr;gap:28px;padding:26px 0;border-top:1px solid var(--line)}
+  .job:first-child{border-top:none;padding-top:0}
+  .job .when{font-family:var(--mono);font-size:13px;color:var(--dim)}
+  .job h4{font-size:16.5px;font-weight:600;margin-bottom:4px}
+  .job .where{font-family:var(--mono);font-size:12.5px;color:var(--brass);margin-bottom:8px}
+  .job p{color:var(--muted);font-size:14.5px;max-width:62ch}
+
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .skillcol h4{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);margin-bottom:14px}
+  .skillcol ul{list-style:none;display:grid;gap:7px}
+  .skillcol li{font-size:14.5px;color:var(--muted)}
+  .skillcol li b{color:var(--parch);font-weight:500}
+
+  footer{padding:64px 0 80px}
+  .contact-line{font-family:var(--serif);font-size:clamp(22px,3vw,30px);max-width:24ch;line-height:1.3;margin-bottom:28px}
+  .contact-row{display:flex;flex-wrap:wrap;gap:14px 34px;font-family:var(--mono);font-size:13.5px;color:var(--muted)}
+  .fine{margin-top:44px;font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+
+  @media (max-width:640px){.nav-links{display:none} .nav-name{white-space:nowrap}}
+  @media (max-width:820px){
+    .project{grid-template-columns:1fr;gap:26px}
+    .skills{grid-template-columns:1fr;gap:28px}
+    .job{grid-template-columns:1fr;gap:6px}
+    header.hero{padding:64px 0 48px}
+    .sec-note{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-name">Chase Hagen</div>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#background">Background</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Canton, Illinois — Remote · Applied AI / AI Systems / Automation</div>
+    <h1>I ship AI systems that run in production, not in a demo.</h1>
+    <p class="lede">
+      Twelve years in telecom field operations taught me what reliability actually costs — fiber,
+      commercial VoIP, security systems, escalations, infrastructure that has to work the first time and
+      keep working. I bring that same standard to <strong>local and hybrid AI systems</strong>:
+      a <strong>private inference switchboard</strong> routing work across local GPUs and cloud with
+      failover and cost/latency control, <strong>deterministic control loops</strong> where a small local
+      model proposes and code enforces, an <strong>offline endpoint-security guardian</strong>, and the
+      <strong>automation and observability</strong> wrapped around all of it. I'm open to
+      <strong>remote</strong> Applied AI, AI Systems, or AI Automation roles where shipping and operating
+      real systems matters more than slides.
+    </p>
+    <div class="hero-meta">
+      <span>Remote (US) — Applied AI / AI Systems / AI Automation</span>
+      <span>Production local + hybrid inference: multi-model routing, failover, budget &amp; latency control</span>
+      <span>Control loops that ship — the model proposes, deterministic code enforces</span>
+      <span>Field-hardened: 12 yrs Comcast Advanced / Sr Tech, 4 yrs fiber · self-taught C#, Python, Linux, containers</span>
+    </div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2>Selected work</h2>
+      <span class="sec-note">Built and operated solo — no team, no budget, real systems</span>
+    </div>
+
+    <div class="project">
+      <div>
+        <div class="p-kicker">AI infrastructure</div>
+        <h3>Private inference switchboard</h3>
+        <p>
+          A multi-model routing layer that treats local GPUs and cloud APIs as one pool.
+          A custom FastAPI router classifies each request and sends it to the cheapest model
+          that can do the job — local models by default, cloud only for review-grade work.
+        </p>
+        <ul class="facts">
+          <li><b>13-model LiteLLM gateway</b> fronting Ollama, LM Studio, and cloud providers behind a single API</li>
+          <li>Task-aware router (785 lines) with confidence-judge escalation and automatic failover</li>
+          <li>Runs <b>5 model families on a single RTX 3060</b>; warm response latency under one second</li>
+          <li><b>Cost and latency control by design</b> — local-first routing, cloud only when review-grade output is needed, budget-gated and balance-checked before any spend</li>
+          <li>Private Tailscale mesh across five nodes — desktop, laptop, phone, Steam Deck and an Ubuntu server; no ports exposed to the internet</li>
+          <li>Bursts to cloud GPUs (Hugging Face) when local VRAM isn't enough</li>
+        </ul>
+        <div class="stack">
+          <span class="chip">Python / FastAPI</span><span class="chip">LiteLLM</span><span class="chip">Ollama</span>
+          <span class="chip">Tailscale</span><span class="chip">Hugging Face Spaces</span>
+        </div>
+      </div>
+      <div class="shot">
+        <figure>
+          <svg viewBox="0 0 600 440" role="img" aria-label="Inference routing architecture diagram" style="display:block;width:100%;height:auto;background:#0f141a">
+            <defs>
+              <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="#8f7134"/>
+              </marker>
+            </defs>
+            <g font-family="ui-monospace,Consolas,monospace" font-size="11.5">
+              <!-- apps -->
+              <rect x="40" y="30" width="180" height="56" rx="3" fill="#161b21" stroke="#242b33"/>
+              <text x="130" y="54" text-anchor="middle" fill="#e8e2d4">Apps · Android · CLI · bots</text>
+              <text x="130" y="72" text-anchor="middle" fill="#6b7480" font-size="11">one OpenAI-style API</text>
+
+              <!-- router -->
+              <rect x="40" y="130" width="180" height="76" rx="3" fill="#161b21" stroke="#5fb3a1"/>
+              <text x="130" y="156" text-anchor="middle" fill="#5fb3a1">glitch-router</text>
+              <text x="130" y="174" text-anchor="middle" fill="#9aa3ad" font-size="11">classify task · judge confidence</text>
+              <text x="130" y="190" text-anchor="middle" fill="#9aa3ad" font-size="11">failover · local-first</text>
+
+              <line x1="130" y1="86" x2="130" y2="126" stroke="#8f7134" stroke-width="1.6" marker-end="url(#arw)"/>
+
+              <!-- local lane -->
+              <rect x="300" y="120" width="260" height="96" rx="3" fill="#161b21" stroke="#242b33"/>
+              <text x="316" y="143" fill="#c8a24a" font-size="11" letter-spacing="1">LOCAL · RTX 3060</text>
+              <text x="316" y="163" fill="#e8e2d4">Ollama — chat · coder · open-weight</text>
+              <text x="316" y="181" fill="#e8e2d4">LM Studio — 26B open-weight</text>
+              <text x="316" y="199" fill="#6b7480" font-size="11">&lt;1s warm · zero marginal cost</text>
+
+              <!-- cloud lane -->
+              <rect x="300" y="248" width="260" height="76" rx="3" fill="#161b21" stroke="#242b33"/>
+              <text x="316" y="271" fill="#c8a24a" font-size="11" letter-spacing="1">CLOUD · ON REQUEST</text>
+              <text x="316" y="291" fill="#e8e2d4">gpt-oss 120B — review only</text>
+              <text x="316" y="309" fill="#6b7480" font-size="11">budget-gated, balance-checked</text>
+
+              <!-- gateway -->
+              <rect x="40" y="248" width="180" height="76" rx="3" fill="#161b21" stroke="#242b33"/>
+              <text x="130" y="271" text-anchor="middle" fill="#e8e2d4">LiteLLM gateway</text>
+              <text x="130" y="289" text-anchor="middle" fill="#6b7480" font-size="11">13 model aliases</text>
+              <text x="130" y="305" text-anchor="middle" fill="#6b7480" font-size="11">health checks · fallbacks</text>
+
+              <line x1="220" y1="168" x2="296" y2="168" stroke="#8f7134" stroke-width="1.6" marker-end="url(#arw)"/>
+              <line x1="130" y1="206" x2="130" y2="244" stroke="#8f7134" stroke-width="1.6" marker-end="url(#arw)"/>
+              <line x1="220" y1="286" x2="296" y2="286" stroke="#8f7134" stroke-width="1.6" marker-end="url(#arw)"/>
+
+              <!-- tailscale strip -->
+              <rect x="40" y="352" width="520" height="52" rx="3" fill="#10151a" stroke="#242b33" stroke-dasharray="4 4"/>
+              <text x="300" y="374" text-anchor="middle" fill="#9aa3ad" font-size="12">Tailscale mesh — desktop · laptop · phone · Steam Deck · Ubuntu server</text>
+              <text x="300" y="392" text-anchor="middle" fill="#6b7480" font-size="11">private networking, no exposed ports</text>
+            </g>
+          </svg>
+          <figcaption>Task-aware routing: local models by default, cloud only when review-grade output is needed</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="project">
+      <div>
+        <div class="p-kicker">Endpoint security — local guardian</div>
+        <h3>Praesidium</h3>
+        <p>
+          A self-contained anti-intrusion guardian that watches the endpoint for viruses and
+          intrusive agent behaviour — suspicious process spawns, outbound connections,
+          persistence, credential theft — and can act on what it finds. Runs entirely on local
+          hardware, with no provider or cloud model in the loop.
+        </p>
+        <ul class="facts">
+          <li><b>Fully offline by design</b> — telemetry harness, deterministic detection rules, and an <b>open-weight local model</b> (qwen3.5 4B on system RAM) as the decision brain; no cloud tokens</li>
+          <li>Windows telemetry: process creation, TCP connections, run keys, scheduled tasks, startup items</li>
+          <li><b>Brain never touches the hands</b> — the model only recommends an action; enforcement (kill / block / quarantine / disable) is code-side and allowlist-gated</li>
+          <li>Audit-first with an optional enforce mode; deterministically escalates on high-severity signatures (encoded PowerShell, lolbins, credential tooling)</li>
+          <li><b>Live red-team drill:</b> a harness fires harmless malware-style telemetry at the machine (encoded PowerShell, a temp-path process, a persistence Run key, a hostile outbound connection) &mdash; the guardian flags all of it and grades the snapshot <b>malicious</b>. Confirmed on this host and on a clean, rules-only Windows laptop; ships as a standalone onefile EXE (no Python install on the target)</li>
+          <li>Native Windows Scheduled Task, system-tray shield app with settings + chat, and model switching across local and cloud tags</li>
+          <li><b>Downloadable</b> — packaged as a one-click Windows installer plus a standalone onefile EXE; builds shared on request</li>
+        </ul>
+        <div class="stack">
+          <span class="chip">Python</span><span class="chip">Windows telemetry (PowerShell / WMI)</span>
+          <span class="chip">Ollama</span><span class="chip">Open-weight 4B</span><span class="chip">System tray / tkinter</span>
+          <span class="chip">PyInstaller</span>
+        </div>
+      </div>
+      <div class="shot">
+        <figure>
+          <img src="assets/praesidium-shield.png" alt="Praesidium shield icon — local anti-intrusion guardian">
+          <figcaption>Praesidium — a shield that guards the machine it runs on</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="project">
+      <div>
+        <div class="p-kicker">On-device AI — GPU control loop</div>
+        <h3>Agent GFx <span style="font-size:13px;color:#5fb3a1">Windows · Linux · NVIDIA · AMD · Intel · any GPU</span></h3>
+        <p>
+          A tiny tray app where a small <em>local</em> model tunes your GPU live.
+          <b>Covers every GPU.</b> The agent talks to <b>NVIDIA</b> (NVML), <b>AMD</b> (ADL) and <b>Intel</b> (IGCL), with a vendor-agnostic fallback for any other card —
+          Steam Deck, ROG Ally, Legion Go and desktop rigs all supported.
+          A ~2.8 GB <b>Nemotron-3-Nano 4B</b> / <b>qwen3.5 9B open-weight</b> supervises the card —
+          frame pacing, shader quality, power, clocks and fan — chasing frames-per-watt, never a cloud call.
+        </p>
+        <ul class="facts">
+          <li><b>Controlled A/B on an RTX 3060</b> — same fixed GPU workload (a synthetic render loop) run back to back, <b>untuned baseline vs. agent-tuned curve</b>: 29.7 &rarr; 128 FPS (+332%), &minus;16 W, <b>+390% frames-per-watt</b>, &minus;26% relative wear. Identical workload both runs; only the agent's control settings change.</li>
+          <li><b>Agent GFx on Linux:</b> AMD RDNA2 on Steam Deck, Intel Arc, NVIDIA mobile — AppImage + systemd, GameMode + MangoHud integration</li>
+          <li><b>The model proposes, a control law enforces</b> — the LLM sets strategy, a deterministic safety envelope takes over instantly if it's slow or wrong</li>
+          <li><b>Safe by default</b>: undervolt-only, power capped at factory, frames capped. Overclocking is gated behind an explicit warning. <b>No game injection, no cloud — VAC / EAC / BattlEye safe</b></li>
+          <li>NVML / ADL / IGCL telemetry (plus amdgpu / i915 on Linux), OpenGL shader-pipeline workload with live quality control, PresentMon / MangoHud FPS capture, CS2 / Steam game profiles</li>
+          <li>17 unit tests, a FastAPI dashboard, tray app with autostart, CI/CD builds EXE + AppImage on push</li>
+        </ul>
+        <div class="stack">
+          <span class="chip">Python</span><span class="chip">NVML / ADL / IGCL</span><span class="chip">Ollama · Nemotron / qwen</span>
+          <span class="chip">OpenGL</span><span class="chip">FastAPI</span><span class="chip">PresentMon / MangoHud</span>
+          <span class="chip">AppImage / systemd</span><span class="chip">Steam Deck / ROG Ally</span>
+        </div>
+      </div>
+      <div class="shot double">
+        <figure><img src="assets/agent-gfx-card.png" alt="Agent GFx proof of concept: 29.7 to 128 FPS, +390% frames per watt, minus 26% wear against a fixed GPU workload"><figcaption>Same workload, back to back — the agent finds the frames-per-watt sweet spot</figcaption></figure>
+        <figure><img src="assets/agent-gfx-tray.png" alt="Agent GFx system tray menu with safe defaults and a gated advanced tier"><figcaption>The product: a tray app, safe by default, with a gated advanced tier</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="project">
+      <div>
+        <div class="p-kicker">Field tool &rarr; product</div>
+        <h3>BOSS811 towns board</h3>
+        <p>
+          A self-hosted web app that turns 811 locate tickets into a per-day town breakdown,
+          so hours and charges land on the right account instead of a spreadsheet rebuilt
+          from memory every Friday.
+        </p>
+        <ul class="facts">
+          <li>Reverse-engineered the vendor's unexposed CSV export &mdash; signed in, built the same advanced search a human would, and pulled the file the UI button requests</li>
+          <li><b>Multi-company, multi-user sign-in</b>: any <span style="font-family:var(--mono);font-size:14px">company.boss811.com</span> account works; each user's own record id is discovered from the app's markup</li>
+          <li>Per-town charge mapping with a real distinction between towns and <b>townships</b> &mdash; rural tickets name a township, not a town</li>
+          <li>Stored passwords encrypted at rest, tailnet-only, no port opened to the internet</li>
+          <li>Unattended by design: autostart, watchdog healing, cached pulls with a forced refresh</li>
+        </ul>
+        <div class="stack">
+          <span class="chip">Python / Flask</span><span class="chip">REST &amp; HTML parsing</span>
+          <span class="chip">Fernet crypto</span><span class="chip">Tailscale</span><span class="chip">Windows services</span>
+        </div>
+      </div>
+      <div class="shot">
+        <figure>
+          <img src="assets/boss811-board.png" alt="BOSS811 towns board showing a stacked per-day chart of Co-op and Edge Out work">
+          <figcaption>Per-day split by town and charge category, built from the vendor's own export</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="project text-only">
+      <div>
+        <div class="p-kicker">Observability &amp; cost control</div>
+        <h3>Soul Wallet</h3>
+        <p>
+          A real-time billing dashboard for the entire inference stack — local and cloud.
+          Tracks every model call, token count, latency, and dollar cost across local models, Ollama Cloud,
+          OpenRouter, and other cloud model and GPU providers — with per-provider budgets, alerts, and 30-day rolling views.
+        </p>
+        <ul class="facts">
+          <li><b>Live spend tracking:</b> Ollama Cloud balance polling, OpenRouter usage API, and burn-rate alerts</li>
+          <li><b>Budget guards:</b> 50% remaining-cap rule, a $10/day OpenRouter guardrail, and critical-balance alerts</li>
+          <li><b>Token efficiency:</b> tokens-per-watt, P95 latency, shed-mode activation — exposed via Prometheus</li>
+          <li>Single-page Vue dashboard served on tailnet (:7866), data persisted to SQLite</li>
+          <li>Auto-starts with homelab stack, watchdog-healed, zero cloud deps</li>
+        </ul>
+        <div class="stack">
+          <span class="chip">Python / FastAPI</span><span class="chip">Vue 3</span><span class="chip">SQLite</span>
+          <span class="chip">Prometheus</span><span class="chip">Tailscale</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project text-only">
+      <div>
+        <div class="p-kicker">Android + backend</div>
+        <h3>Soul — personal assistant platform</h3>
+        <p>
+          An Android companion app and bot fleet for a self-hosted assistant: chat interface,
+          memory service, and a teaching journal that exports a fine-tuning dataset from real use.
+        </p>
+        <ul class="facts">
+          <li>Kotlin Android client (1,650+ lines) talking to a self-hosted backend over Tailscale</li>
+          <li>Memory-brain service with retrieval-augmented answering and a journal/export pipeline</li>
+          <li>Discord and voice bridges sharing one personality and one memory store</li>
+        </ul>
+        <div class="stack">
+          <span class="chip">Kotlin</span><span class="chip">Python / Flask</span><span class="chip">SQLite</span>
+          <span class="chip">REST</span><span class="chip">Tailscale</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project text-only">
+      <div>
+        <div class="p-kicker">Homelab &amp; services</div>
+        <h3>Single-host service stack</h3>
+        <p>
+          A media and game-server environment I administer end to end: storage planning,
+          containers, backups, and automation — sized for a 7 TB library and a household that notices downtime.
+        </p>
+        <ul class="facts">
+          <li>Plex · Sonarr · Radarr · Audiobookshelf in Docker, plus Pterodactyl / Wings game servers on Ubuntu &mdash; one host administered end to end (<b>7.4 TB library</b>, storage planning and backups included)</li>
+          <li><b>Built for uptime:</b> automated recovery, watchdog-healed services, and documented runbooks &mdash; the household notices downtime, so there isn't any</li>
+        </ul>
+        <div class="stack">
+          <span class="chip">Docker Compose</span><span class="chip">Ubuntu</span><span class="chip">Windows Server</span>
+          <span class="chip">Pterodactyl</span><span class="chip">Networking</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div>
+        <div class="p-kicker">Systems engineering — from scratch</div>
+        <h3>Eidolon Engine <span style="font-size:13px;color:#5fb3a1">v2</span></h3>
+        <p>
+          A complete ORPG engine written from nothing in <b>C# / .NET 10</b> (custom engine, not Godot):
+          authoritatively-saved multiplayer server, procedural dungeons and loot, character creation with
+          procedurally painted portraits, a modular 3D voxel renderer, and a client that never ships
+          a stock asset. Proof the same systems discipline scales to large, long-lived codebases.
+        </p>
+        <ul class="facts">
+          <li><b>153 engine C# files (~51k lines)</b> — 225 files / ~85k lines across Core / Server / Render3D / Launcher / Tools &amp; UI; single-author, 0-error build</li>
+          <li>Custom C# / .NET 10 engine (not Godot): TCP game server with per-player authoritative saves, auth, combat resolution, and server-side anti-cheat</li>
+          <li>Procedural dungeons, loot, and deterministic character portraits painted from the player's own choices</li>
+          <li><b>Playable 3D voxel renderer</b> (Silk.NET / OpenGL) at a Diablo-angle camera — walkable town, cave and forest instances with real light falloff and dynamic weather (rain, snow, storms)</li>
+          <li>Full client front-end (title / login / spawn, death screen, character · achievements · horde panels, drag-and-resize HUD editor) plus a WinForms map editor and a graphics-pack spec</li>
+        </ul>
+        <div class="stack">
+          <span class="chip">C# / .NET 10</span><span class="chip">Silk.NET / OpenGL</span><span class="chip">TCP</span>
+          <span class="chip">Procedural generation</span><span class="chip">ComfyUI / SDXL</span>
+          <span class="chip">WinForms editor</span>
+        </div>
+      </div>
+      <div class="shot double">
+        <figure><img src="assets/eidolon-hero.webp" alt="Playable Diablo-angle voxel town — Oakhollow, freeform sprites, live quest tracker and hotbar HUD"><figcaption>Oakhollow — playable voxel town, freeform sprites, live quest tracker + hotbar</figcaption></figure>
+        <figure><img src="assets/eidolon-weather.webp" alt="Dynamic storm weather over the same voxel town — driving rain, wind and darker lighting"><figcaption>Dynamic weather over the live world — rain, snow and storms</figcaption></figure>
+        <figure><img src="assets/eidolon-hudedit.webp" alt="In-game HUD editor listing every panel with move, resize and toggle keys"><figcaption>Built-in HUD editor — drag, resize, toggle and retheme every panel</figcaption></figure>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="background">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2>Background</h2>
+      <span class="sec-note">Field-first, software-second</span>
+    </div>
+    <div class="timeline">
+      <div class="job">
+        <div class="when">2019 — present</div>
+        <div>
+          <h4>Fiber Installation, Locate &amp; Technician</h4>
+          <div class="where">Mid Century Fiber · contract fiber operations</div>
+          <p>Eight years of fiber work &mdash; underground and aerial placement, locate accuracy, and splice quality, plus customer-premises installs, network documentation, and quality checks on new builds. Plant that has to pass inspection the first time.</p>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when">2007 — 2019</div>
+        <div>
+          <h4>Advanced / Senior Residential Technician</h4>
+          <div class="where">Comcast</div>
+          <p>Twelve years in the field: HFC plant, commercial VoIP, security systems, and escalations.
+            Ranked <b>top 15 technicians in Illinois for five consecutive years</b>. Trained and mentored newer techs.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2>What I work with</h2>
+    </div>
+    <div class="skills">
+      <div class="skillcol">
+        <h4>AI &amp; inference</h4>
+        <ul>
+          <li><b>Local + hybrid LLM deployment</b> — Ollama, LM Studio, LiteLLM</li>
+          <li>Multi-model routing, failover, budget &amp; latency control</li>
+          <li>Agent control loops, deterministic safety envelopes</li>
+          <li>RAG / memory services, prompt &amp; routing design</li>
+          <li>Observability for inference — tokens, cost, tokens-per-watt</li>
+        </ul>
+      </div>
+      <div class="skillcol">
+        <h4>Software</h4>
+        <ul>
+          <li><b>C#</b> / .NET — game engines, TCP servers</li>
+          <li><b>Python</b> — FastAPI services, automation</li>
+          <li>Kotlin — Android clients</li>
+          <li>Procedural generation &amp; deterministic systems</li>
+          <li>Web scraping / reverse-engineering undocumented APIs</li>
+        </ul>
+      </div>
+      <div class="skillcol">
+        <h4>Infrastructure &amp; ops</h4>
+        <ul>
+          <li><b>Linux</b> &amp; Windows administration</li>
+          <li><b>Docker</b> / Compose, service isolation</li>
+          <li><b>Tailscale</b> mesh networking, NAT traversal</li>
+          <li>Storage planning, backups, recovery</li>
+          <li>Reverse proxies, firewalls, port hygiene</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="kicker">Get in touch</div>
+    <div class="contact-line">Looking for a remote Applied AI, AI Systems, or Automation engineer who ships local-first systems into production — and has run real infrastructure in the field.</div>
+    <div class="contact-row">
+      <span>email — ChaseJHagen@gmail.com</span>
+      <span>phone — (309) 224-6562</span>
+      <span>linkedin — https://www.linkedin.com/in/chase-hagen-11b824354/</span>
+    </div>
+    <div class="fine">References available on request. Project details available on request — code, architecture, and runbooks.</div>
+  </div>
+</footer>
+
+</body>
+</html>
