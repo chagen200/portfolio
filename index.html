@@ -270,16 +270,17 @@
         </p>
         <ul class="facts">
           <li><b>Controlled A/B on an RTX 3060</b> — same fixed GPU workload (a synthetic render loop) run back to back, <b>untuned baseline vs. agent-tuned curve</b>: 29.7 &rarr; 128 FPS (+332%), &minus;16 W, <b>+390% frames-per-watt</b>, &minus;26% relative wear. Identical workload both runs; only the agent's control settings change.</li>
-          <li><b>Agent GFx on Linux:</b> AMD RDNA2 on Steam Deck, Intel Arc, NVIDIA mobile — AppImage + systemd, GameMode + MangoHud integration</li>
+          <li><b>Steam Deck, measured on real hardware</b> — a one-tap <b>Decky plugin</b> in the Gaming Mode Quick Access Menu (live telemetry, TDP, FPS cap — no CLI). Controlled power ladder on a physical Deck: <b>Cyberpunk 2077</b> 36.5 &rarr; 43.9 FPS on the same scene, <b>Diablo IV</b> peaking at <b>2.56 frames-per-watt</b> (8 W). Reproduced through the plugin's own control path.</li>
+          <li><b>Agent GFx on Linux:</b> AMD RDNA2 on Steam Deck, Intel Arc, NVIDIA mobile — AppImage + systemd, plus a <b>Decky plugin for one-tap use in Gaming Mode</b>, with GameMode + MangoHud integration</li>
           <li><b>The model proposes, a control law enforces</b> — the LLM sets strategy, a deterministic safety envelope takes over instantly if it's slow or wrong</li>
           <li><b>Safe by default</b>: undervolt-only, power capped at factory, frames capped. Overclocking is gated behind an explicit warning. <b>No game injection, no cloud — VAC / EAC / BattlEye safe</b></li>
           <li>NVML / ADL / IGCL telemetry (plus amdgpu / i915 on Linux), OpenGL shader-pipeline workload with live quality control, PresentMon / MangoHud FPS capture, CS2 / Steam game profiles</li>
           <li>17 unit tests, a FastAPI dashboard, tray app with autostart, CI/CD builds EXE + AppImage on push</li>
         </ul>
         <div class="stack">
+          <span class="chip">Decky · Gaming Mode</span><span class="chip">Steam Deck / ROG Ally</span><span class="chip">AppImage / systemd</span>
           <span class="chip">Python</span><span class="chip">NVML / ADL / IGCL</span><span class="chip">Ollama · Nemotron / qwen</span>
           <span class="chip">OpenGL</span><span class="chip">FastAPI</span><span class="chip">PresentMon / MangoHud</span>
-          <span class="chip">AppImage / systemd</span><span class="chip">Steam Deck / ROG Ally</span>
         </div>
       </div>
       <div class="shot double">
