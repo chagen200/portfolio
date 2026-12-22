@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="434" viewBox="0 0 1080 434" role="img" aria-label="Agent GFx controlled A/B: baseline 28.3 FPS versus agent-tuned up to 414 FPS on NVIDIA GeForce RTX 3060">
+<rect width="1080" height="434" rx="10" fill="#12161b"/>
+<rect x="0.5" y="0.5" width="1079" height="433" rx="10" fill="none" stroke="#242b33"/>
+<circle cx="32" cy="27" r="3.5" fill="#76b900"/>
+<text x="44" y="31" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" letter-spacing="1.8" fill="#e8e4da">CONTROLLED A/B — NVIDIA GEFORCE RTX 3060</text>
+<text x="1052" y="31" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#6b747e">5 RUNS · SAME WORKLOAD · SAME SETTINGS</text>
+<line x1="28" y1="48" x2="1052" y2="48" stroke="#242b33"/>
+<text x="28" y="70" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" letter-spacing="1.6" fill="#9aa3ad">FRAMES PER SECOND</text>
+<text x="28" y="86" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#6b747e">untuned baseline vs agent-tuned curve, per run</text>
+<line x1="28" y1="326.0" x2="624" y2="326.0" stroke="#242b33" stroke-width="1"/>
+<text x="20" y="329.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6b747e">0</text>
+<line x1="28" y1="269.5" x2="624" y2="269.5" stroke="#1a2026" stroke-width="1"/>
+<text x="20" y="273.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6b747e">125</text>
+<line x1="28" y1="213.0" x2="624" y2="213.0" stroke="#1a2026" stroke-width="1"/>
+<text x="20" y="216.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6b747e">250</text>
+<line x1="28" y1="156.5" x2="624" y2="156.5" stroke="#1a2026" stroke-width="1"/>
+<text x="20" y="160.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6b747e">375</text>
+<line x1="28" y1="100.0" x2="624" y2="100.0" stroke="#1a2026" stroke-width="1"/>
+<text x="20" y="103.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6b747e">500</text>
+<text transform="rotate(-90 -8 213.0)" x="-8" y="213.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1" fill="#565f69">fps</text>
+<rect x="58.6" y="313.2" width="26" height="12.8" fill="#39424d" rx="1.5"/>
+<rect x="90.6" y="300.0" width="26" height="26.0" fill="#76b900" rx="1.5"/>
+<text x="103.6" y="292.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#76b900">+103%</text>
+<text x="87.6" y="342.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#6b747e">#1</text>
+<text x="87.6" y="355.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" fill="#4d565f">28→58</text>
+<rect x="177.8" y="312.6" width="26" height="13.4" fill="#39424d" rx="1.5"/>
+<rect x="209.8" y="163.8" width="26" height="162.2" fill="#76b900" rx="1.5"/>
+<text x="222.8" y="155.8" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#76b900">+1111%</text>
+<text x="206.8" y="342.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#6b747e">#2</text>
+<text x="206.8" y="355.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" fill="#4d565f">30→359</text>
+<rect x="297.0" y="312.6" width="26" height="13.4" fill="#39424d" rx="1.5"/>
+<rect x="329.0" y="162.8" width="26" height="163.2" fill="#76b900" rx="1.5"/>
+<text x="342.0" y="154.8" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#76b900">+1117%</text>
+<text x="326.0" y="342.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#6b747e">#3</text>
+<text x="326.0" y="355.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" fill="#4d565f">30→361</text>
+<rect x="416.2" y="312.6" width="26" height="13.4" fill="#39424d" rx="1.5"/>
+<rect x="448.2" y="139.0" width="26" height="187.0" fill="#76b900" rx="1.5"/>
+<text x="461.2" y="131.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#76b900">+1293%</text>
+<text x="445.2" y="342.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#6b747e">#4</text>
+<text x="445.2" y="355.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" fill="#4d565f">30→414</text>
+<rect x="535.4" y="312.6" width="26" height="13.4" fill="#39424d" rx="1.5"/>
+<rect x="567.4" y="268.1" width="26" height="57.9" fill="#76b900" rx="1.5"/>
+<text x="580.4" y="260.1" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#76b900">+332%</text>
+<text x="564.4" y="342.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#6b747e">#5</text>
+<text x="564.4" y="355.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" fill="#4d565f">30→128</text>
+<rect x="28" y="371" width="9" height="9" rx="1.5" fill="#39424d"/>
+<text x="43" y="379" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#9aa3ad">baseline</text>
+<rect x="112" y="371" width="9" height="9" rx="1.5" fill="#76b900"/>
+<text x="127" y="379" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#9aa3ad">agent-tuned</text>
+<text x="658" y="70" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" letter-spacing="1.6" fill="#9aa3ad">FRAMES PER WATT</text>
+<text x="658" y="86" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#6b747e">efficiency for the same runs</text>
+<line x1="658" y1="326.0" x2="1052" y2="326.0" stroke="#242b33" stroke-width="1"/>
+<text x="650" y="329.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6b747e">0</text>
+<line x1="658" y1="269.5" x2="1052" y2="269.5" stroke="#1a2026" stroke-width="1"/>
+<text x="650" y="273.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6b747e">1.25</text>
+<line x1="658" y1="213.0" x2="1052" y2="213.0" stroke="#1a2026" stroke-width="1"/>
+<text x="650" y="216.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6b747e">2.5</text>
+<line x1="658" y1="156.5" x2="1052" y2="156.5" stroke="#1a2026" stroke-width="1"/>
+<text x="650" y="160.0" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6b747e">3.75</text>
+<line x1="658" y1="100.0" x2="1052" y2="100.0" stroke="#1a2026" stroke-width="1"/>
+<text x="650" y="103.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6b747e">5</text>
+<text transform="rotate(-90 622 213.0)" x="622" y="213.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1" fill="#565f69">fps/W</text>
+<text x="697.4" y="318.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" fill="#3f4852">n/a</text>
+<text x="697.4" y="342.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#6b747e">#1</text>
+<rect x="753.2" y="316.4" width="20" height="9.6" fill="#39424d" rx="1.5"/>
+<rect x="779.2" y="199.4" width="20" height="126.6" fill="#76b900" rx="1.5"/>
+<text x="789.2" y="191.4" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#76b900">+1215%</text>
+<text x="776.2" y="342.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#6b747e">#2</text>
+<rect x="832.0" y="316.3" width="20" height="9.7" fill="#39424d" rx="1.5"/>
+<rect x="858.0" y="195.7" width="20" height="130.3" fill="#76b900" rx="1.5"/>
+<text x="868.0" y="187.7" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#76b900">+1247%</text>
+<text x="855.0" y="342.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#6b747e">#3</text>
+<rect x="910.8" y="316.3" width="20" height="9.7" fill="#39424d" rx="1.5"/>
+<rect x="936.8" y="164.7" width="20" height="161.3" fill="#76b900" rx="1.5"/>
+<text x="946.8" y="156.7" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#76b900">+1567%</text>
+<text x="933.8" y="342.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#6b747e">#4</text>
+<rect x="989.6" y="316.4" width="20" height="9.6" fill="#39424d" rx="1.5"/>
+<rect x="1015.6" y="278.8" width="20" height="47.2" fill="#76b900" rx="1.5"/>
+<text x="1025.6" y="270.8" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#76b900">+390%</text>
+<text x="1012.6" y="342.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#6b747e">#5</text>
+<line x1="28" y1="394" x2="1052" y2="394" stroke="#242b33"/>
+<text x="28" y="414" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#9aa3ad">median +1111% fps · median +1231% frames per watt · up to 23 W less under load</text>
+<text x="1052" y="414" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#4d565f">Agent GFx · measured, not modelled</text>
+</svg>

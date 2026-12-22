@@ -70,6 +70,18 @@
   .shot.double{display:grid;gap:12px;border:none;background:none}
   .shot.double figure{border:1px solid var(--line);border-radius:2px;overflow:hidden}
 
+  .proof-band{margin:6px 0 46px;border:1px solid var(--line);border-radius:2px;background:var(--panel);overflow:hidden}
+  .proof-top{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;padding:24px 26px 20px}
+  .proof-top h3{font-family:var(--serif);font-weight:600;font-size:23px;letter-spacing:-.01em;margin:7px 0 9px}
+  .proof-sub{color:var(--muted);font-size:14.5px;max-width:58ch}
+  .proof-kpis{display:grid;grid-template-columns:repeat(2,minmax(118px,1fr));gap:16px 30px}
+  .proof-kpis b{display:block;font-family:var(--mono);font-size:20px;color:var(--teal);letter-spacing:-.01em}
+  .proof-kpis span{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
+  .proof-band figure{border-top:1px solid var(--line)}
+  .proof-band img{display:block;width:100%;height:auto}
+  .proof-band figcaption{font-family:var(--mono);font-size:11.5px;color:var(--dim);padding:9px 14px;border-top:1px solid var(--line)}
+  @media (max-width:820px){.proof-top{grid-template-columns:1fr;gap:18px}}
+
   .timeline{display:grid;gap:0}
   .job{display:grid;grid-template-columns:190px 1fr;gap:28px;padding:26px 0;border-top:1px solid var(--line)}
   .job:first-child{border-top:none;padding-top:0}
@@ -269,7 +281,7 @@
           frame pacing, shader quality, power, clocks and fan — chasing frames-per-watt, never a cloud call.
         </p>
         <ul class="facts">
-          <li><b>Controlled A/B on an RTX 3060</b> — same fixed GPU workload (a synthetic render loop) run back to back, <b>untuned baseline vs. agent-tuned curve</b>: 29.7 &rarr; 128 FPS (+332%), &minus;16 W, <b>+390% frames-per-watt</b>, &minus;26% relative wear. Identical workload both runs; only the agent's control settings change.</li>
+          <li><b>Controlled A/B on an RTX 3060 — five runs, every one a gain</b> — the same fixed GPU workload (a synthetic render loop) back to back, <b>untuned baseline vs. agent-tuned curve</b>: 30 &rarr; 128&ndash;414 FPS (+332% to <b>+1293%</b>, median <b>+1111%</b>), up to <b>23 W less</b> under load, <b>+1231% frames-per-watt</b> at the median. Identical workload both passes; only the agent's control settings change.</li>
           <li><b>Steam Deck, measured on real hardware</b> — a one-tap <b>Decky plugin</b> in the Gaming Mode Quick Access Menu (live telemetry, TDP, FPS cap — no CLI). Controlled power ladder on a physical Deck: <b>Cyberpunk 2077</b> 36.5 &rarr; 43.9 FPS on the same scene, <b>Diablo IV</b> peaking at <b>2.56 frames-per-watt</b> (8 W). Reproduced through the plugin's own control path.</li>
           <li><b>Agent GFx on Linux:</b> AMD RDNA2 on Steam Deck, Intel Arc, NVIDIA mobile — AppImage + systemd, plus a <b>Decky plugin for one-tap use in Gaming Mode</b>, with GameMode + MangoHud integration</li>
           <li><b>The model proposes, a control law enforces</b> — the LLM sets strategy, a deterministic safety envelope takes over instantly if it's slow or wrong</li>
@@ -287,6 +299,89 @@
         <figure><img src="assets/agent-gfx-card.png" alt="Agent GFx proof of concept: 29.7 to 128 FPS, +390% frames per watt, minus 26% wear against a fixed GPU workload"><figcaption>Same workload, back to back — the agent finds the frames-per-watt sweet spot</figcaption></figure>
         <figure><img src="assets/agent-gfx-tray.png" alt="Agent GFx system tray menu with safe defaults and a gated advanced tier"><figcaption>The product: a tray app, safe by default, with a gated advanced tier</figcaption></figure>
       </div>
+    </div>
+
+    <div class="proof-band">
+      <div class="proof-top">
+        <div>
+          <div class="p-kicker">Agent GFx &middot; measured on real hardware</div>
+          <h3>3.82 frames per watt at an 8&nbsp;W draw</h3>
+          <p class="proof-sub">Cyberpunk 2077's own benchmark on a Steam Deck LCD, eight TDP points at 64 seconds each, captured through the same telemetry path the app ships with. Frames climb with the power limit and then stop &mdash; past a 14&nbsp;W draw you pay 2.4&times; the power for another half frame. The agent finds that knee instead of guessing at it.</p>
+        </div>
+        <div class="proof-kpis">
+          <div><b>3.82</b><span>fps per watt, best point</span></div>
+          <div><b>+25%</b><span>fps/watt vs stock 15&nbsp;W</span></div>
+          <div><b>76%</b><span>of frames kept at 61% power</span></div>
+          <div><b>8 / 8</b><span>TDP points logged</span></div>
+        </div>
+      </div>
+      <figure>
+        <svg viewBox="0 0 920 380" role="img" aria-label="Cyberpunk 2077 on a Steam Deck: FPS climbs with TDP then flattens at a 14 W draw, while frames-per-watt peaks at 8 W" style="display:block;width:100%;height:auto">
+<defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8a24a" stop-opacity=".22"/><stop offset="1" stop-color="#c8a24a" stop-opacity="0"/></linearGradient></defs>
+<line x1="64" y1="328.0" x2="856" y2="328.0" stroke="#242b33"/>
+<text x="54" y="332.0" text-anchor="end" fill="#9aa3ad" font-size="12">0</text>
+<line x1="64" y1="270.4" x2="856" y2="270.4" stroke="#242b33"/>
+<text x="54" y="274.4" text-anchor="end" fill="#9aa3ad" font-size="12">10</text>
+<line x1="64" y1="212.8" x2="856" y2="212.8" stroke="#242b33"/>
+<text x="54" y="216.8" text-anchor="end" fill="#9aa3ad" font-size="12">20</text>
+<line x1="64" y1="155.2" x2="856" y2="155.2" stroke="#242b33"/>
+<text x="54" y="159.2" text-anchor="end" fill="#9aa3ad" font-size="12">30</text>
+<line x1="64" y1="97.6" x2="856" y2="97.6" stroke="#242b33"/>
+<text x="54" y="101.6" text-anchor="end" fill="#9aa3ad" font-size="12">40</text>
+<line x1="64" y1="40.0" x2="856" y2="40.0" stroke="#242b33"/>
+<text x="54" y="44.0" text-anchor="end" fill="#9aa3ad" font-size="12">50</text>
+<line x1="64" y1="305.8" x2="856" y2="305.8" stroke="#5fb3a1" stroke-opacity=".07"/>
+<text x="866" y="309.8" fill="#5fb3a1" font-size="12" opacity=".8">2.8</text>
+<line x1="64" y1="217.2" x2="856" y2="217.2" stroke="#5fb3a1" stroke-opacity=".07"/>
+<text x="866" y="221.2" fill="#5fb3a1" font-size="12" opacity=".8">3.2</text>
+<line x1="64" y1="128.6" x2="856" y2="128.6" stroke="#5fb3a1" stroke-opacity=".07"/>
+<text x="866" y="132.6" fill="#5fb3a1" font-size="12" opacity=".8">3.6</text>
+<line x1="64" y1="40.0" x2="856" y2="40.0" stroke="#5fb3a1" stroke-opacity=".07"/>
+<text x="866" y="44.0" fill="#5fb3a1" font-size="12" opacity=".8">4.0</text>
+<text x="64.0" y="350" text-anchor="middle" fill="#9aa3ad" font-size="12">6</text>
+<text x="143.2" y="350" text-anchor="middle" fill="#9aa3ad" font-size="12">8</text>
+<text x="222.4" y="350" text-anchor="middle" fill="#9aa3ad" font-size="12">10</text>
+<text x="301.6" y="350" text-anchor="middle" fill="#9aa3ad" font-size="12">12</text>
+<text x="420.4" y="350" text-anchor="middle" fill="#9aa3ad" font-size="12">15</text>
+<text x="539.2" y="350" text-anchor="middle" fill="#9aa3ad" font-size="12">18</text>
+<text x="697.6" y="350" text-anchor="middle" fill="#9aa3ad" font-size="12">22</text>
+<text x="856.0" y="350" text-anchor="middle" fill="#9aa3ad" font-size="12">26</text>
+<text x="460" y="370" text-anchor="middle" fill="#9aa3ad" font-size="12">TDP set (W) &#183; Steam Deck LCD &#183; Cyberpunk 2077 built-in benchmark &#183; 64 s capture</text>
+<text x="18" y="26" fill="#c8a24a" font-size="11.5" letter-spacing=".1em">FPS</text>
+<text x="850" y="26" text-anchor="end" fill="#5fb3a1" font-size="11.5" letter-spacing=".1em">FPS PER WATT</text>
+<polygon points="64,328.0 64.0,222.7 143.2,154.2 222.4,117.8 301.6,94.1 420.4,75.4 539.2,76.0 697.6,75.6 856.0,76.1 856.0,328.0" fill="url(#gA)"/>
+<polyline points="64.0,222.7 143.2,154.2 222.4,117.8 301.6,94.1 420.4,75.4 539.2,76.0 697.6,75.6 856.0,76.1" fill="none" stroke="#c8a24a" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="64.0" cy="222.7" r="4" fill="#0f141a" stroke="#c8a24a" stroke-width="2"/>
+<text x="76.0" y="242.7" fill="#e8e2d4" font-size="12">18.3</text>
+<circle cx="143.2" cy="154.2" r="4" fill="#0f141a" stroke="#c8a24a" stroke-width="2"/>
+<text x="143.2" y="142.2" text-anchor="middle" fill="#e8e2d4" font-size="12">30.2</text>
+<circle cx="222.4" cy="117.8" r="4" fill="#0f141a" stroke="#c8a24a" stroke-width="2"/>
+<text x="222.4" y="105.8" text-anchor="middle" fill="#e8e2d4" font-size="12">36.5</text>
+<circle cx="301.6" cy="94.1" r="4" fill="#0f141a" stroke="#c8a24a" stroke-width="2"/>
+<text x="301.6" y="82.1" text-anchor="middle" fill="#e8e2d4" font-size="12">40.6</text>
+<circle cx="420.4" cy="75.4" r="4" fill="#0f141a" stroke="#c8a24a" stroke-width="2"/>
+<text x="420.4" y="63.4" text-anchor="middle" fill="#e8e2d4" font-size="12">43.9</text>
+<circle cx="539.2" cy="76.0" r="4" fill="#0f141a" stroke="#c8a24a" stroke-width="2"/>
+<text x="539.2" y="64.0" text-anchor="middle" fill="#e8e2d4" font-size="12">43.8</text>
+<circle cx="697.6" cy="75.6" r="4" fill="#0f141a" stroke="#c8a24a" stroke-width="2"/>
+<text x="697.6" y="63.6" text-anchor="middle" fill="#e8e2d4" font-size="12">43.8</text>
+<circle cx="856.0" cy="76.1" r="4" fill="#0f141a" stroke="#c8a24a" stroke-width="2"/>
+<text x="845.0" y="64.1" text-anchor="end" fill="#e8e2d4" font-size="12">43.7</text>
+<polyline points="64.0,240.9 143.2,79.0 222.4,84.8 301.6,131.5 420.4,230.7 539.2,238.7 697.6,231.2 856.0,240.5" fill="none" stroke="#5fb3a1" stroke-width="2" stroke-dasharray="6 5" stroke-linejoin="round"/>
+<circle cx="64.0" cy="240.9" r="3.2" fill="#5fb3a1"/>
+<circle cx="143.2" cy="79.0" r="3.2" fill="#5fb3a1"/>
+<circle cx="222.4" cy="84.8" r="3.2" fill="#5fb3a1"/>
+<circle cx="301.6" cy="131.5" r="3.2" fill="#5fb3a1"/>
+<circle cx="420.4" cy="230.7" r="3.2" fill="#5fb3a1"/>
+<circle cx="539.2" cy="238.7" r="3.2" fill="#5fb3a1"/>
+<circle cx="697.6" cy="231.2" r="3.2" fill="#5fb3a1"/>
+<circle cx="856.0" cy="240.5" r="3.2" fill="#5fb3a1"/>
+<line x1="143.2" y1="72.0" x2="195.2" y2="57.3" stroke="#5fb3a1" stroke-width="1.3" opacity=".9"/>
+<text x="201.2" y="61.3" fill="#5fb3a1" font-size="12.5">sweet spot &#183; 3.82 FPS/W at 8 W</text>
+<text x="848" y="105.1" text-anchor="end" fill="#9aa3ad" font-size="12.5">flat past a 14 W draw &#8212; 2.4&#215; the power, +0.6 fps</text>
+</svg>
+        <figcaption>Cyberpunk 2077, Steam Deck LCD &middot; every point measured, plotted straight from the run log &mdash; not hand-drawn. Earlier controlled A/B runs on an RTX 3060 are in the same log.</figcaption>
+      </figure>
     </div>
 
     <div class="project">
@@ -372,10 +467,17 @@
         <ul class="facts">
           <li>Plex · Sonarr · Radarr · Audiobookshelf in Docker, plus Pterodactyl / Wings game servers on Ubuntu &mdash; one host administered end to end (<b>7.4 TB library</b>, storage planning and backups included)</li>
           <li><b>Built for uptime:</b> automated recovery, watchdog-healed services, and documented runbooks &mdash; the household notices downtime, so there isn't any</li>
+          <li><b>Homelab Atlas:</b> a generated map of the whole mesh &mdash; nodes, every tracked service and live screens &mdash; rebuilt from the same registry the stack reads, so the page can't drift from reality</li>
         </ul>
         <div class="stack">
           <span class="chip">Docker Compose</span><span class="chip">Ubuntu</span><span class="chip">Windows Server</span>
           <span class="chip">Pterodactyl</span><span class="chip">Networking</span>
+        </div>
+        <div class="shot" style="margin-top:26px">
+          <figure>
+            <img src="assets/homelab-atlas.webp" alt="Homelab atlas banner: 7 nodes online, 27 tracked services, 1 GPU, zero monthly cloud bill for the core, 4 local model routes">
+            <figcaption>The atlas, generated from the live service registry &mdash; one RTX 3060 anchor, cheap nodes around it, no cloud dependency where it counts</figcaption>
+          </figure>
         </div>
       </div>
     </div>
@@ -407,6 +509,34 @@
         <figure><img src="assets/eidolon-hero.webp" alt="Playable Diablo-angle voxel town — Oakhollow, freeform sprites, live quest tracker and hotbar HUD"><figcaption>Oakhollow — playable voxel town, freeform sprites, live quest tracker + hotbar</figcaption></figure>
         <figure><img src="assets/eidolon-weather.webp" alt="Dynamic storm weather over the same voxel town — driving rain, wind and darker lighting"><figcaption>Dynamic weather over the live world — rain, snow and storms</figcaption></figure>
         <figure><img src="assets/eidolon-hudedit.webp" alt="In-game HUD editor listing every panel with move, resize and toggle keys"><figcaption>Built-in HUD editor — drag, resize, toggle and retheme every panel</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="project">
+      <div>
+        <div class="p-kicker">Playable game &mdash; Godot 4, from scratch</div>
+        <h3>THE DESCENT</h3>
+        <p>
+          A co-op arcade dungeon crawl: ten floors down, six races, five classes, and an extraction
+          loop where everything you're carrying is only yours if you make it back out. Built in
+          Godot 4 in a repo with <b>zero art or audio assets</b> &mdash; every sound is synthesised
+          at runtime, and every image here is a frame captured from the engine itself.
+        </p>
+        <ul class="facts">
+          <li><b>Real multiplayer:</b> ENet client/server with authoritative enemy state, remote heroes and a party screen &mdash; the same &ldquo;server owns the truth&rdquo; pattern as the Eidolon stack, in a run you can finish in one sitting</li>
+          <li><b>Six races, five classes</b>, each with an ability that ranks up through use, wrapped in loot, a shop economy, bounties, a vault and achievements</li>
+          <li><b>Ten authored floors</b> with their own theme kits, floor bosses that enrage, and elites &mdash; trash combat is tuned deliberately easy so the fear sits with elites, bosses and other players</li>
+          <li><b>Extraction economics:</b> carried value scales with depth and death takes the pouch, so the risk decision is the game</li>
+          <li><b>23 proof frames generated headlessly</b> from a self-test harness that asserts combat, floors, bosses, economy and achievements on every build</li>
+        </ul>
+        <div class="stack">
+          <span class="chip">Godot 4 / GDScript</span><span class="chip">ENet multiplayer</span>
+          <span class="chip">Procedural audio</span><span class="chip">Deterministic self-tests</span>
+        </div>
+      </div>
+      <div class="shot double">
+        <figure><img src="assets/descent-boss.webp" alt="Top-down dungeon crawl: floor boss fight with boss name banner, boss health bar and telegraphed attack text"><figcaption>Floor bosses with their own gates, health bars and enrage phases</figcaption></figure>
+        <figure><img src="assets/descent-shop.webp" alt="Black market panel listing tiered gear with prices and stat effects, carried gold shown top right"><figcaption>Carried gold, carried gear &mdash; spend it now or carry it deeper</figcaption></figure>
       </div>
     </div>
 
