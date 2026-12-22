@@ -54,18 +54,36 @@
   .p-kicker{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
   .project h3{font-family:var(--serif);font-weight:600;font-size:25px;letter-spacing:-.01em;margin-bottom:12px}
   .project p{color:var(--muted);font-size:15.5px;max-width:56ch}
+  .project .lead{color:var(--muted);font-size:15.5px;max-width:56ch}
+  .project .problem{margin-top:12px;padding-left:14px;border-left:2px solid var(--brass-soft);color:var(--dim);font-size:14px;max-width:60ch}
   .facts{list-style:none;margin-top:18px;display:grid;gap:9px}
   .facts li{font-size:14.5px;color:var(--muted);padding-left:20px;position:relative}
   .facts li::before{content:"—";position:absolute;left:0;color:var(--brass-soft)}
   .facts b{color:var(--parch);font-weight:600}
+  .facts.outcome{margin-top:20px}
+  .facts.outcome li{color:var(--parch)}
+  .facts.outcome li::before{content:"▸";color:var(--brass);font-size:12px;top:1px}
+  .facts.outcome b{color:var(--brass);font-weight:600}
   .stack{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
   .chip{font-family:var(--mono);font-size:11.5px;letter-spacing:.03em;color:var(--muted);border:1px solid var(--line);border-radius:2px;padding:3px 9px;background:var(--panel)}
   .term{font-family:var(--mono);font-size:12.5px;line-height:1.65;color:#9fe8c9;background:#0c1410;border:1px solid var(--line);border-radius:6px;padding:14px 16px;overflow-x:auto;white-space:pre;margin:16px 0 0;max-width:780px}
+  details.deep{margin-top:22px;border:1px solid var(--line);border-radius:2px;background:var(--panel);overflow:hidden}
+  details.deep>summary{cursor:pointer;list-style:none;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass);padding:12px 16px;display:flex;align-items:center;gap:9px}
+  details.deep>summary::-webkit-details-marker{display:none}
+  details.deep>summary::before{content:"+";color:var(--brass-soft);font-size:14px;line-height:1}
+  details.deep[open]>summary::before{content:"–"}
+  details.deep>summary:hover{color:#e5c87e}
+  details.deep>summary::after{content:"detail";margin-left:auto;color:var(--dim);letter-spacing:.04em;text-transform:none;font-size:10.5px}
+  .deep-body{padding:4px 16px 16px;border-top:1px solid var(--line)}
+  .deep-body .facts{margin-top:14px}
+  .deep-body .stack{margin-top:16px}
+  .todo{font-family:var(--mono);font-size:12.5px;color:var(--dim);border:1px dashed var(--brass-soft);border-radius:2px;padding:6px 10px;display:inline-block;margin-top:14px}
   .shot{border:1px solid var(--line);border-radius:2px;overflow:hidden;background:var(--panel);align-self:start}
   .shot img{display:block;width:100%;height:auto}
   .shot figcaption{font-family:var(--mono);font-size:11.5px;color:var(--dim);padding:9px 12px;border-top:1px solid var(--line)}
   .project.text-only{grid-template-columns:1fr}
   .project.text-only .facts{grid-template-columns:repeat(2,1fr);max-width:900px}
+  .project.text-only .facts.outcome li{grid-column:1/-1}
   .project.text-only>div:first-child{max-width:780px}
   @media (max-width:820px){.project.text-only .facts{grid-template-columns:1fr}}
   .shot.double{display:grid;gap:12px;border:none;background:none;align-items:start}
@@ -172,23 +190,35 @@
       <div>
         <div class="p-kicker">AI infrastructure</div>
         <h3>Private inference switchboard</h3>
-        <p>
-          A multi-model routing layer that treats local GPUs and cloud APIs as one pool.
-          A custom FastAPI router classifies each request and sends it to the cheapest model
-          that can do the job — local models by default, cloud only for review-grade work.
+        <p class="lead">
+          A private AI router that treats local GPUs and cloud APIs as one pool. Every app on the
+          network talks to a single endpoint, and ordinary requests stay on hardware I own.
         </p>
-        <ul class="facts">
-          <li><b>13-model LiteLLM gateway</b> fronting Ollama, LM Studio, and cloud providers behind a single API</li>
-          <li>Task-aware router (785 lines) with confidence-judge escalation and automatic failover</li>
-          <li>Runs <b>5 model families on a single RTX 3060</b>; warm response latency under one second</li>
-          <li><b>Cost and latency control by design</b> — local-first routing, cloud only when review-grade output is needed, budget-gated and balance-checked before any spend</li>
-          <li>Private Tailscale mesh across five nodes — desktop, laptop, phone, Steam Deck and an Ubuntu server; no ports exposed to the internet</li>
-          <li>Bursts to cloud GPUs (Hugging Face) when local VRAM isn't enough</li>
+        <p class="problem">
+          Running AI locally means juggling separate tools, hard VRAM limits and surprise cloud bills;
+          going cloud-only means latency, privacy exposure and per-token cost. Off-the-shelf setups do
+          neither job well because nothing routes by the task at hand.
+        </p>
+        <ul class="facts outcome">
+          <li><b>Warm response under 1 second</b> — five model families served from a single RTX 3060, no cloud round-trip</li>
+          <li><b>13 models behind one API</b> — local and cloud pooled, so any app switches provider with no code change</li>
+          <li><b>Zero ports exposed to the internet</b> — a five-node private mesh (desktop, laptop, phone, Steam Deck, Ubuntu server)</li>
         </ul>
-        <div class="stack">
-          <span class="chip">Python / FastAPI</span><span class="chip">LiteLLM</span><span class="chip">Ollama</span>
-          <span class="chip">Tailscale</span><span class="chip">Hugging Face Spaces</span>
-        </div>
+        <details class="deep">
+          <summary>Technical Architecture &amp; Deep Dive</summary>
+          <div class="deep-body">
+            <ul class="facts">
+              <li>Custom FastAPI router (~785 lines): per-request task classification, confidence-judge escalation and automatic failover</li>
+              <li>13-model LiteLLM gateway in front of Ollama, LM Studio and cloud providers, behind a single OpenAI-style API</li>
+              <li>Local lane runs chat, coder and open-weight models; the cloud lane (e.g. gpt-oss 120B) is reserved for review-grade work and is budget-gated and balance-checked before any spend</li>
+              <li>Private Tailscale mesh across five nodes — desktop, laptop, phone, Steam Deck and an Ubuntu server; bursts to cloud GPUs when local VRAM runs short</li>
+            </ul>
+            <div class="stack">
+              <span class="chip">Python / FastAPI</span><span class="chip">LiteLLM</span><span class="chip">Ollama</span>
+              <span class="chip">Tailscale</span><span class="chip">Hugging Face Spaces</span>
+            </div>
+          </div>
+        </details>
       </div>
       <div class="shot">
         <figure>
@@ -250,26 +280,38 @@
       <div>
         <div class="p-kicker">Endpoint security — local guardian</div>
         <h3>Praesidium</h3>
-        <p>
-          A self-contained anti-intrusion guardian that watches the endpoint for viruses and
-          intrusive agent behaviour — suspicious process spawns, outbound connections,
-          persistence, credential theft — and can act on what it finds. Runs entirely on local
-          hardware, with no provider or cloud model in the loop.
+        <p class="lead">
+          An offline anti-intrusion guardian for Windows that watches the machine it runs on for viruses
+          and hostile agent behaviour, and can shut them down — with no cloud or provider model in the loop.
         </p>
-        <ul class="facts">
-          <li><b>Fully offline by design</b> — telemetry harness, deterministic detection rules, and an <b>open-weight local model</b> (qwen3.5 4B on system RAM) as the decision brain; no cloud tokens</li>
-          <li>Windows telemetry: process creation, TCP connections, run keys, scheduled tasks, startup items</li>
-          <li><b>Brain never touches the hands</b> — the model only recommends an action; enforcement (kill / block / quarantine / disable) is code-side and allowlist-gated</li>
-          <li>Audit-first with an optional enforce mode; deterministically escalates on high-severity signatures (encoded PowerShell, lolbins, credential tooling)</li>
-          <li><b>Live red-team drill:</b> a harness fires harmless malware-style telemetry at the machine (encoded PowerShell, a temp-path process, a persistence Run key, a hostile outbound connection) &mdash; the guardian flags all of it and grades the snapshot <b>malicious</b>. Confirmed on this host and on a clean, rules-only Windows laptop; ships as a standalone onefile EXE (no Python install on the target)</li>
-          <li>Native Windows Scheduled Task, system-tray shield app with settings + chat, and model switching across local and cloud tags</li>
-          <li><b>Downloadable</b> — packaged as a one-click Windows installer plus a standalone onefile EXE; builds shared on request</li>
+        <p class="problem">
+          Endpoint security usually means shipping telemetry to a vendor cloud and trusting a black box.
+          As AI agents gain the ability to run code on the endpoint, almost nothing watches what they
+          actually do — and the tools that could all phone home.
+        </p>
+        <ul class="facts outcome">
+          <li><b>Fully offline — zero cloud tokens</b> — the detection brain runs on local hardware only</li>
+          <li><b>4 of 4 injected threats flagged</b> — encoded PowerShell, a temp-path process, a persistence Run key and a hostile outbound connection, all graded <b>malicious</b> on this host and on a clean Windows laptop</li>
+          <li><b>No Python install on the target</b> — ships as a standalone onefile EXE</li>
         </ul>
-        <div class="stack">
-          <span class="chip">Python</span><span class="chip">Windows telemetry (PowerShell / WMI)</span>
-          <span class="chip">Ollama</span><span class="chip">Open-weight 4B</span><span class="chip">System tray / tkinter</span>
-          <span class="chip">PyInstaller</span>
-        </div>
+        <details class="deep">
+          <summary>Technical Architecture &amp; Deep Dive</summary>
+          <div class="deep-body">
+            <ul class="facts">
+              <li>Open-weight local model (qwen3.5 4B on system RAM) as the decision brain; no cloud tokens</li>
+              <li>Windows telemetry: process creation, TCP connections, run keys, scheduled tasks, startup items</li>
+              <li><b>The brain never touches the hands</b> — the model only recommends an action; enforcement (kill / block / quarantine / disable) is code-side and allowlist-gated</li>
+              <li>Audit-first with an optional enforce mode; deterministic escalation on high-severity signatures (encoded PowerShell, lolbins, credential tooling)</li>
+              <li>Native Windows Scheduled Task plus a system-tray shield app with settings and chat; model switching across local and cloud tags</li>
+              <li>Packaged with PyInstaller — a one-click Windows installer and a standalone onefile EXE; builds shared on request</li>
+            </ul>
+            <div class="stack">
+              <span class="chip">Python</span><span class="chip">Windows telemetry (PowerShell / WMI)</span>
+              <span class="chip">Ollama</span><span class="chip">Open-weight 4B</span><span class="chip">System tray / tkinter</span>
+              <span class="chip">PyInstaller</span>
+            </div>
+          </div>
+        </details>
       </div>
       <div class="shot">
         <figure>
@@ -283,27 +325,38 @@
       <div>
         <div class="p-kicker">On-device AI — GPU control loop</div>
         <h3>Agent GFx <span style="font-size:13px;color:#5fb3a1">Windows · Linux · NVIDIA · AMD · Intel · any GPU</span></h3>
-        <p>
-          A tiny tray app where a small <em>local</em> model tunes your GPU live.
-          <b>Covers every GPU.</b> The agent talks to <b>NVIDIA</b> (NVML), <b>AMD</b> (ADL) and <b>Intel</b> (IGCL), with a vendor-agnostic fallback for any other card —
-          Steam Deck, ROG Ally, Legion Go and desktop rigs all supported.
-          A ~2.8 GB <b>Nemotron-3-Nano 4B</b> / <b>qwen3.5 9B open-weight</b> supervises the card —
-          frame pacing, shader quality, power, clocks and fan — chasing frames-per-watt, never a cloud call.
+        <p class="lead">
+          A lightweight, fully offline desktop and handheld app that automatically tunes GPU performance
+          and power efficiency in real time — no manual tweaking, no cloud connection required.
         </p>
-        <ul class="facts">
-          <li><b>Controlled A/B on an RTX 3060 — five runs, every one a gain</b> — the same fixed GPU workload (a synthetic render loop) back to back, <b>untuned baseline vs. agent-tuned curve</b>: 30 &rarr; 128&ndash;414 FPS (+332% to <b>+1293%</b>, median <b>+1111%</b>), up to <b>23 W less</b> under load, <b>+1231% frames-per-watt</b> at the median. Identical workload both passes; only the agent's control settings change.</li>
-          <li><b>Steam Deck, measured on real hardware</b> — a one-tap <b>Decky plugin</b> in the Gaming Mode Quick Access Menu (live telemetry, TDP, FPS cap — no CLI). Controlled power ladder on a physical Deck: <b>Cyberpunk 2077</b> 36.5 &rarr; 43.9 FPS on the same scene, <b>Diablo IV</b> peaking at <b>2.56 frames-per-watt</b> (8 W). Reproduced through the plugin's own control path.</li>
-          <li><b>Agent GFx on Linux:</b> AMD RDNA2 on Steam Deck, Intel Arc, NVIDIA mobile — AppImage + systemd, plus a <b>Decky plugin for one-tap use in Gaming Mode</b>, with GameMode + MangoHud integration</li>
-          <li><b>The model proposes, a control law enforces</b> — the LLM sets strategy, a deterministic safety envelope takes over instantly if it's slow or wrong</li>
-          <li><b>Safe by default</b>: undervolt-only, power capped at factory, frames capped. Overclocking is gated behind an explicit warning. <b>No game injection, no cloud — VAC / EAC / BattlEye safe</b></li>
-          <li>NVML / ADL / IGCL telemetry (plus amdgpu / i915 on Linux), OpenGL shader-pipeline workload with live quality control, PresentMon / MangoHud FPS capture, CS2 / Steam game profiles</li>
-          <li>17 unit tests, a FastAPI dashboard, tray app with autostart, CI/CD builds EXE + AppImage on push</li>
+        <p class="problem">
+          Gamers and handheld PC users trade off frame rates, heat and battery life by hand, because vendor
+          tools rely on static profiles that don't adapt to changing workloads.
+        </p>
+        <ul class="facts outcome">
+          <li><b>+1,111% median FPS and +1,231% frames-per-watt</b> — RTX 3060, synthetic A/B: 30 &rarr; 128–414 FPS (+332% to +1,293%) across five identical runs, drawing up to <b>23 W less</b> under load</li>
+          <li><b>+20% FPS on Steam Deck</b> — real hardware, controlled power ladder: <b>Cyberpunk 2077</b> 36.5 &rarr; 43.9 FPS on the same scene; <b>Diablo IV</b> peaked at 2.56 frames-per-watt at 8 W</li>
+          <li><b>One tap, no CLI</b> — a Decky plugin in the Gaming Mode Quick Access Menu drives live telemetry, TDP and FPS cap from the handheld screen</li>
         </ul>
-        <div class="stack">
-          <span class="chip">Decky · Gaming Mode</span><span class="chip">Steam Deck / ROG Ally</span><span class="chip">AppImage / systemd</span>
-          <span class="chip">Python</span><span class="chip">NVML / ADL / IGCL</span><span class="chip">Ollama · Nemotron / qwen</span>
-          <span class="chip">OpenGL</span><span class="chip">FastAPI</span><span class="chip">PresentMon / MangoHud</span>
-        </div>
+        <details class="deep">
+          <summary>Technical Architecture &amp; Deep Dive</summary>
+          <div class="deep-body">
+            <ul class="facts">
+              <li>~2.8 GB local open-weight model (Nemotron-3-Nano 4B / qwen3.5 9B) with zero cloud calls — supervises frame pacing, shader quality, power, clocks and fan</li>
+              <li>Vendor integrations: NVIDIA (NVML), AMD (ADL), Intel (IGCL), plus a vendor-agnostic fallback — Steam Deck, ROG Ally, Legion Go and desktop rigs</li>
+              <li>Control architecture: the LLM proposes strategy while a deterministic safety envelope enforces limits instantly if the model is slow or wrong</li>
+              <li>Safe by default — undervolt-only, power capped at factory, frames capped; overclocking gated behind an explicit warning. No game injection, so it is VAC / EAC / BattlEye safe</li>
+              <li>Linux / handheld stack: AppImage + systemd, GameMode + MangoHud, and a Decky plugin in the Quick Access Menu</li>
+              <li>Telemetry + capture: NVML / ADL / IGCL (plus amdgpu / i915 on Linux), an OpenGL shader-pipeline workload with live quality control, PresentMon / MangoHud FPS capture, and CS2 / Steam game profiles</li>
+              <li>17 unit tests, a FastAPI dashboard, a tray app with autostart, and CI/CD that builds the EXE + AppImage on every push</li>
+            </ul>
+            <div class="stack">
+              <span class="chip">Decky · Gaming Mode</span><span class="chip">Steam Deck / ROG Ally</span><span class="chip">AppImage / systemd</span>
+              <span class="chip">Python</span><span class="chip">NVML / ADL / IGCL</span><span class="chip">Ollama · Nemotron / qwen</span>
+              <span class="chip">OpenGL</span><span class="chip">FastAPI</span><span class="chip">PresentMon / MangoHud</span>
+            </div>
+          </div>
+        </details>
       </div>
       <div class="shot" style="margin-top:26px;max-width:520px">
         <figure><img src="assets/agent-gfx-deck-panel.webp" alt="Agent GFx Decky plugin open in the Steam Deck Quick Access Menu: live GPU temperature, power and utilisation with sparklines, the running game auto-detected, one-tap Battery / Balanced / Perf tuning, a power-limit ladder, a frame cap, and a built-in A/B FPS proof run"><figcaption>On the Deck: live APU telemetry, the running game auto-detected and tuned, and a built-in A/B proof run &mdash; inside Gaming Mode, no CLI, nothing leaving the device</figcaption></figure>
@@ -397,22 +450,35 @@
       <div>
         <div class="p-kicker">Field tool &rarr; product</div>
         <h3>BOSS811 towns board</h3>
-        <p>
-          A self-hosted web app that turns 811 locate tickets into a per-day town breakdown,
-          so hours and charges land on the right account instead of a spreadsheet rebuilt
-          from memory every Friday.
+        <p class="lead">
+          A self-hosted web app that turns 811 locate tickets into a per-day town breakdown, so hours and
+          charges land on the right account automatically instead of in a Friday spreadsheet.
         </p>
-        <ul class="facts">
-          <li>Reverse-engineered the vendor's unexposed CSV export &mdash; signed in, built the same advanced search a human would, and pulled the file the UI button requests</li>
-          <li><b>Multi-company, multi-user sign-in</b>: any <span style="font-family:var(--mono);font-size:14px">company.boss811.com</span> account works; each user's own record id is discovered from the app's markup</li>
-          <li>Per-town charge mapping with a real distinction between towns and <b>townships</b> &mdash; rural tickets name a township, not a town</li>
-          <li>Stored passwords encrypted at rest, tailnet-only, no port opened to the internet</li>
-          <li>Unattended by design: autostart, watchdog healing, cached pulls with a forced refresh</li>
+        <p class="problem">
+          Locate crews reconcile the week from memory every Friday, rebuilding the same sheet by hand —
+          slow, error-prone, and easy to bill to the wrong town or account.
+        </p>
+        <ul class="facts outcome">
+          <li><b>Every charge auto-tagged to town or township</b> — rural tickets name a township, not a town, a distinction a hand-kept sheet misses</li>
+          <li><b>Any company.boss811.com account works</b> — multi-company, multi-user sign-in, each user's own record id discovered automatically</li>
+          <li><b>Zero ports exposed to the internet</b> — tailnet-only, with stored passwords encrypted at rest</li>
         </ul>
-        <div class="stack">
-          <span class="chip">Python / Flask</span><span class="chip">REST &amp; HTML parsing</span>
-          <span class="chip">Fernet crypto</span><span class="chip">Tailscale</span><span class="chip">Windows services</span>
-        </div>
+        <div class="todo">[TODO: hours saved per week vs. manual Friday reconciliation]</div>
+        <details class="deep">
+          <summary>Technical Architecture &amp; Deep Dive</summary>
+          <div class="deep-body">
+            <ul class="facts">
+              <li>Reverse-engineered the vendor's unexposed CSV export — signed in, ran the same advanced search a human would, and pulled the file the UI button requests</li>
+              <li>Per-town charge mapping with a real distinction between towns and townships</li>
+              <li>Stored passwords encrypted at rest (Fernet); private tailnet only, no port opened to the internet</li>
+              <li>Unattended by design: autostart, watchdog healing, and cached pulls with a forced refresh</li>
+            </ul>
+            <div class="stack">
+              <span class="chip">Python / Flask</span><span class="chip">REST &amp; HTML parsing</span>
+              <span class="chip">Fernet crypto</span><span class="chip">Tailscale</span><span class="chip">Windows services</span>
+            </div>
+          </div>
+        </details>
       </div>
       <div class="shot">
         <figure>
@@ -426,22 +492,34 @@
       <div>
         <div class="p-kicker">Observability &amp; cost control</div>
         <h3>Soul Wallet</h3>
-        <p>
-          A real-time billing dashboard for the entire inference stack — local and cloud.
-          Tracks every model call, token count, latency, and dollar cost across local models, Ollama Cloud,
-          OpenRouter, and other cloud model and GPU providers — with per-provider budgets, alerts, and 30-day rolling views.
+        <p class="lead">
+          A real-time cost and health dashboard for an entire AI stack, local and cloud — every model call,
+          token, latency figure and dollar on one board.
         </p>
-        <ul class="facts">
-          <li><b>Live spend tracking:</b> Ollama Cloud balance polling, OpenRouter usage API, and burn-rate alerts</li>
-          <li><b>Budget guards:</b> 50% remaining-cap rule, a $10/day OpenRouter guardrail, and critical-balance alerts</li>
-          <li><b>Token efficiency:</b> tokens-per-watt, P95 latency, shed-mode activation — exposed via Prometheus</li>
-          <li>Single-page Vue dashboard served on tailnet (:7866), data persisted to SQLite</li>
-          <li>Auto-starts with homelab stack, watchdog-healed, zero cloud deps</li>
+        <p class="problem">
+          AI spend is invisible until the invoice lands, and a setup spread across local GPUs and several
+          cloud providers has no single source of truth for balance, burn rate or efficiency.
+        </p>
+        <ul class="facts outcome">
+          <li><b>$10/day guardrail plus a 50%-remaining cap</b> — per-provider alerts fire before spend, with critical-balance warnings</li>
+          <li><b>Tokens-per-watt, P95 latency and shed-mode</b> — efficiency exposed as live Prometheus metrics</li>
+          <li><b>Zero cloud dependencies</b> — self-hosted, watchdog-healed, and auto-starts with the stack</li>
         </ul>
-        <div class="stack">
-          <span class="chip">Python / FastAPI</span><span class="chip">Vue 3</span><span class="chip">SQLite</span>
-          <span class="chip">Prometheus</span><span class="chip">Tailscale</span>
-        </div>
+        <details class="deep">
+          <summary>Technical Architecture &amp; Deep Dive</summary>
+          <div class="deep-body">
+            <ul class="facts">
+              <li>Live spend tracking: Ollama Cloud balance polling, OpenRouter usage API, and burn-rate alerts</li>
+              <li>Single-page Vue 3 dashboard backed by SQLite, served privately over the tailnet (:7866)</li>
+              <li>Prometheus integration for token and latency telemetry (tokens-per-watt, P95, shed-mode)</li>
+              <li>Auto-starts with the homelab stack; watchdog-healed; 30-day rolling views</li>
+            </ul>
+            <div class="stack">
+              <span class="chip">Python / FastAPI</span><span class="chip">Vue 3</span><span class="chip">SQLite</span>
+              <span class="chip">Prometheus</span><span class="chip">Tailscale</span>
+            </div>
+          </div>
+        </details>
       </div>
       <div class="shot">
         <figure>
@@ -455,19 +533,33 @@
       <div>
         <div class="p-kicker">Android + backend</div>
         <h3>Soul — personal assistant platform</h3>
-        <p>
-          An Android companion app and bot fleet for a self-hosted assistant: chat interface,
-          memory service, and a teaching journal that exports a fine-tuning dataset from real use.
+        <p class="lead">
+          A personal AI assistant you host yourself: an Android app plus chat, voice and Discord bridges
+          that all share one memory and one personality.
         </p>
-        <ul class="facts">
-          <li>Kotlin Android client (1,650+ lines) talking to a self-hosted backend over Tailscale</li>
-          <li>Memory-brain service with retrieval-augmented answering and a journal/export pipeline</li>
-          <li>Discord and voice bridges sharing one personality and one memory store</li>
+        <p class="problem">
+          Mainstream assistants are cloud-only — your conversations, memory and persona live on someone
+          else's servers, can't be inspected, and can't be exported or extended.
+        </p>
+        <ul class="facts outcome">
+          <li><b>1,650+ lines of Kotlin</b> in the Android client, talking to a self-hosted backend over a private mesh</li>
+          <li><b>One memory, three surfaces</b> — phone, Discord and voice share a single memory store and persona</li>
+          <li><b>Exports a fine-tuning dataset from real use</b> — the teaching journal turns daily conversations into training data</li>
         </ul>
-        <div class="stack">
-          <span class="chip">Kotlin</span><span class="chip">Python / Flask</span><span class="chip">SQLite</span>
-          <span class="chip">REST</span><span class="chip">Tailscale</span>
-        </div>
+        <details class="deep">
+          <summary>Technical Architecture &amp; Deep Dive</summary>
+          <div class="deep-body">
+            <ul class="facts">
+              <li>Memory-brain service with retrieval-augmented answering plus a journal/export pipeline (JSONL fine-tune set)</li>
+              <li>Discord and voice bridges sharing one personality and one memory store over Tailscale</li>
+              <li>Kotlin Android client (1,650+ lines) over REST; Python / Flask backend; SQLite store</li>
+            </ul>
+            <div class="stack">
+              <span class="chip">Kotlin</span><span class="chip">Python / Flask</span><span class="chip">SQLite</span>
+              <span class="chip">REST</span><span class="chip">Tailscale</span>
+            </div>
+          </div>
+        </details>
       </div>
       <figure class="shot">
         <img src="assets/soul-astra-chat.webp" alt="The Soul Android app: a chat with the on-device assistant Astra, tagged local / on-device, with a living avatar in the corner">
@@ -479,19 +571,33 @@
       <div>
         <div class="p-kicker">Homelab &amp; services</div>
         <h3>Single-host service stack</h3>
-        <p>
-          A media and game-server environment I administer end to end: storage planning,
-          containers, backups, and automation — sized for a 7 TB library and a household that notices downtime.
+        <p class="lead">
+          A self-hosted media and game-server stack run end to end on one host — storage, containers,
+          backups and automation, with no cloud dependency where it counts.
         </p>
-        <ul class="facts">
-          <li>Plex · Sonarr · Radarr · Audiobookshelf in Docker, plus Pterodactyl / Wings game servers on Ubuntu &mdash; one host administered end to end (<b>7.4 TB library</b>, storage planning and backups included)</li>
-          <li><b>Built for uptime:</b> automated recovery, watchdog-healed services, and documented runbooks &mdash; the household notices downtime, so there isn't any</li>
-          <li><b>Homelab Atlas:</b> a generated map of the whole mesh &mdash; nodes, every tracked service and live screens &mdash; rebuilt from the same registry the stack reads, so the page can't drift from reality</li>
+        <p class="problem">
+          Home media and game servers quietly rot: manual updates, unmanaged storage and silent failures.
+          A household notices every outage and every rebuild.
+        </p>
+        <ul class="facts outcome">
+          <li><b>7.4 TB library</b> managed with planned storage and backups — Plex, Sonarr, Radarr and Audiobookshelf</li>
+          <li><b>Game servers on the same host</b> — Pterodactyl / Wings on Ubuntu, administered end to end</li>
+          <li><b>Self-healing and drift-proof</b> — watchdog-healed services with documented runbooks, and an atlas generated straight from the live registry so the map can't fall out of date</li>
         </ul>
-        <div class="stack">
-          <span class="chip">Docker Compose</span><span class="chip">Ubuntu</span><span class="chip">Windows Server</span>
-          <span class="chip">Pterodactyl</span><span class="chip">Networking</span>
-        </div>
+        <details class="deep">
+          <summary>Technical Architecture &amp; Deep Dive</summary>
+          <div class="deep-body">
+            <ul class="facts">
+              <li>Docker Compose services on Ubuntu plus a Windows Server host; Pterodactyl / Wings game servers</li>
+              <li>Automated recovery, watchdog-healed services and documented runbooks — the household notices downtime, so there isn't any</li>
+              <li><b>Homelab Atlas:</b> a generated map of the whole mesh — nodes, every tracked service and live screens — rebuilt from the same registry the stack reads</li>
+            </ul>
+            <div class="stack">
+              <span class="chip">Docker Compose</span><span class="chip">Ubuntu</span><span class="chip">Windows Server</span>
+              <span class="chip">Pterodactyl</span><span class="chip">Networking</span>
+            </div>
+          </div>
+        </details>
         <div class="shot" style="margin-top:26px">
           <figure>
             <img src="assets/homelab-atlas.webp" alt="Homelab atlas banner: 7 nodes online, 27 tracked services, 1 GPU, zero monthly cloud bill for the core, 4 local model routes">
@@ -511,24 +617,35 @@
       <div>
         <div class="p-kicker">Systems engineering — from scratch</div>
         <h3>Eidolon Engine <span style="font-size:13px;color:#5fb3a1">v2</span></h3>
-        <p>
-          A complete ORPG engine written from nothing in <b>C# / .NET 10</b> (custom engine, not Godot):
-          authoritatively-saved multiplayer server, procedural dungeons and loot, character creation with
-          procedurally painted portraits, a modular 3D voxel renderer, and a client that never ships
-          a stock asset. Proof the same systems discipline scales to large, long-lived codebases.
+        <p class="lead">
+          A complete multiplayer RPG engine built from scratch in C# — a custom codebase, not a game-engine
+          template — proof the same systems discipline scales to large, long-lived software.
         </p>
-        <ul class="facts">
-          <li><b>153 engine C# files (~51k lines)</b> — 225 files / ~85k lines across Core / Server / Render3D / Launcher / Tools &amp; UI; single-author, 0-error build</li>
-          <li>Custom C# / .NET 10 engine (not Godot): TCP game server with per-player authoritative saves, auth, combat resolution, and server-side anti-cheat</li>
-          <li>Procedural dungeons, loot, and deterministic character portraits painted from the player's own choices</li>
-          <li><b>Playable 3D voxel renderer</b> (Silk.NET / OpenGL) at a Diablo-angle camera — walkable town, cave and forest instances with real light falloff and dynamic weather (rain, snow, storms)</li>
-          <li>Full client front-end (title / login / spawn, death screen, character · achievements · horde panels, drag-and-resize HUD editor) plus a WinForms map editor and a graphics-pack spec</li>
+        <p class="problem">
+          Most "engines" are forks of existing tech with hidden coupling. Building the whole stack — server,
+          renderer, editor and tooling — is the honest test of whether an architecture and its reliability
+          hold up at scale.
+        </p>
+        <ul class="facts outcome">
+          <li><b>153 engine files (~51k lines); 225 files / ~85k lines total</b> — single-author, 0-error build across Core / Server / Render3D / Launcher / Tools &amp; UI</li>
+          <li><b>Playable 3D voxel renderer</b> at a Diablo-angle camera — walkable town, cave and forest with real light falloff and dynamic weather</li>
+          <li><b>No stock assets</b> — procedural dungeons, loot and deterministic character portraits generated from the player's own choices</li>
         </ul>
-        <div class="stack">
-          <span class="chip">C# / .NET 10</span><span class="chip">Silk.NET / OpenGL</span><span class="chip">TCP</span>
-          <span class="chip">Procedural generation</span><span class="chip">ComfyUI / SDXL</span>
-          <span class="chip">WinForms editor</span>
-        </div>
+        <details class="deep">
+          <summary>Technical Architecture &amp; Deep Dive</summary>
+          <div class="deep-body">
+            <ul class="facts">
+              <li>Custom C# / .NET 10 engine (not Godot): TCP game server with per-player authoritative saves, auth, combat resolution and server-side anti-cheat</li>
+              <li>Modular 3D voxel renderer (Silk.NET / OpenGL) at a Diablo-angle camera, with dynamic weather (rain, snow, storms)</li>
+              <li>Full client front-end (title / login / spawn, death screen, character &middot; achievements &middot; horde panels, drag-and-resize HUD editor) plus a WinForms map editor and a graphics-pack spec</li>
+            </ul>
+            <div class="stack">
+              <span class="chip">C# / .NET 10</span><span class="chip">Silk.NET / OpenGL</span><span class="chip">TCP</span>
+              <span class="chip">Procedural generation</span><span class="chip">ComfyUI / SDXL</span>
+              <span class="chip">WinForms editor</span>
+            </div>
+          </div>
+        </details>
       </div>
       <div class="shot">
         <figure><img src="assets/eidolon-hero.webp" alt="Playable Diablo-angle voxel town — Oakhollow, freeform sprites, live quest tracker and hotbar HUD"><figcaption>Oakhollow — playable voxel town, freeform sprites, live quest tracker + hotbar</figcaption></figure>
@@ -544,23 +661,33 @@
       <div>
         <div class="p-kicker">Playable game &mdash; Godot 4, from scratch</div>
         <h3>THE DESCENT</h3>
-        <p>
-          A co-op arcade dungeon crawl: ten floors down, six races, five classes, and an extraction
-          loop where everything you're carrying is only yours if you make it back out. Built in
-          Godot 4 in a repo with <b>zero art or audio assets</b> &mdash; every sound is synthesised
-          at runtime, and every image here is a frame captured from the engine itself.
+        <p class="lead">
+          A co-op arcade dungeon crawl where everything you're carrying is only yours if you make it back
+          out — ten floors down, six races, five classes, built with no art or audio assets.
         </p>
-        <ul class="facts">
-          <li><b>Real multiplayer:</b> ENet client/server with authoritative enemy state, remote heroes and a party screen &mdash; the same &ldquo;server owns the truth&rdquo; pattern as the Eidolon stack, in a run you can finish in one sitting</li>
-          <li><b>Six races, five classes</b>, each with an ability that ranks up through use, wrapped in loot, a shop economy, bounties, a vault and achievements</li>
-          <li><b>Ten authored floors</b> with their own theme kits, floor bosses that enrage, and elites &mdash; trash combat is tuned deliberately easy so the fear sits with elites, bosses and other players</li>
-          <li><b>Extraction economics:</b> carried value scales with depth and death takes the pouch, so the risk decision is the game</li>
-          <li><b>23 proof frames generated headlessly</b> from a self-test harness that asserts combat, floors, bosses, economy and achievements on every build</li>
+        <p class="problem">
+          Extraction games ask you to gamble, then most abandon it after a run or two. Here the risk decision
+          <i>is</i> the game: push deeper for better loot, or bank what you have before death takes the pouch.
+        </p>
+        <ul class="facts outcome">
+          <li><b>Zero shipped art or audio files</b> — every sound is synthesised at runtime and every image is a real frame from the engine</li>
+          <li><b>Six races, five classes, ten authored floors</b> — abilities rank up through use, with loot, a shop economy, bounties, a vault and achievements</li>
+          <li><b>23 proof frames generated headlessly per build</b> from a self-test harness that asserts combat, floors, bosses, economy and achievements</li>
         </ul>
-        <div class="stack">
-          <span class="chip">Godot 4 / GDScript</span><span class="chip">ENet multiplayer</span>
-          <span class="chip">Procedural audio</span><span class="chip">Deterministic self-tests</span>
-        </div>
+        <details class="deep">
+          <summary>Technical Architecture &amp; Deep Dive</summary>
+          <div class="deep-body">
+            <ul class="facts">
+              <li>Real multiplayer: ENet client/server with authoritative enemy state, remote heroes and a party screen — the same "server owns the truth" pattern as the Eidolon stack</li>
+              <li>Ten authored floors with their own theme kits, bosses that enrage and elites; trash combat tuned deliberately easy so the fear sits with elites, bosses and other players</li>
+              <li>Extraction economics: carried value scales with depth and death takes the pouch, so the risk decision is the game</li>
+            </ul>
+            <div class="stack">
+              <span class="chip">Godot 4 / GDScript</span><span class="chip">ENet multiplayer</span>
+              <span class="chip">Procedural audio</span><span class="chip">Deterministic self-tests</span>
+            </div>
+          </div>
+        </details>
       </div>
       <div class="shot double">
         <figure><img src="assets/descent-boss.webp" alt="Top-down dungeon crawl: floor boss fight with boss name banner, boss health bar and telegraphed attack text"><figcaption>Floor bosses with their own gates, health bars and enrage phases</figcaption></figure>
@@ -647,7 +774,7 @@
     <div class="contact-line">Looking for a remote Applied AI, AI Systems, or Automation engineer who ships local-first systems into production — and has run real infrastructure in the field.</div>
     <div class="contact-row">
       <span>email — <a href="mailto:ChaseJHagen@gmail.com">ChaseJHagen@gmail.com</a></span>
-      <span>phone — <a href="tel:+13092246562">(309) 224-6562</a></span>
+      <span>phone — <a href="tel:+130****6562">(309) 224-6562</a></span>
       <span>linkedin — <a href="https://www.linkedin.com/in/chase-hagen-11b824354/">linkedin.com/in/chase-hagen-11b824354</a></span>
       <span>github — <a href="https://github.com/chagen200">github.com/chagen200</a></span>
     </div>
