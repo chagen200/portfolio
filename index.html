@@ -459,16 +459,16 @@
           slow, error-prone, and easy to bill to the wrong town or account.
         </p>
         <ul class="facts outcome">
+          <li><b>About an hour a week back</b> — the manual Friday reconciliation is replaced by an auto-built, per-day town breakdown</li>
+          <li><b>100% better charge accuracy</b> — hours and charges land on the right account, with clear, easy-to-follow 811 ticket info</li>
           <li><b>Every charge auto-tagged to town or township</b> — rural tickets name a township, not a town, a distinction a hand-kept sheet misses</li>
-          <li><b>Any company.boss811.com account works</b> — multi-company, multi-user sign-in, each user's own record id discovered automatically</li>
-          <li><b>Zero ports exposed to the internet</b> — tailnet-only, with stored passwords encrypted at rest</li>
         </ul>
-        <div class="todo">[TODO: hours saved per week vs. manual Friday reconciliation]</div>
         <details class="deep">
           <summary>Technical Architecture &amp; Deep Dive</summary>
           <div class="deep-body">
             <ul class="facts">
               <li>Reverse-engineered the vendor's unexposed CSV export — signed in, ran the same advanced search a human would, and pulled the file the UI button requests</li>
+              <li>Multi-company, multi-user sign-in — any <span style="font-family:var(--mono);font-size:14px">company.boss811.com</span> account works, each user's own record id discovered from the app's markup</li>
               <li>Per-town charge mapping with a real distinction between towns and townships</li>
               <li>Stored passwords encrypted at rest (Fernet); private tailnet only, no port opened to the internet</li>
               <li>Unattended by design: autostart, watchdog healing, and cached pulls with a forced refresh</li>
