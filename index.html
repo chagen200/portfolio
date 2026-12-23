@@ -660,19 +660,21 @@
     <div class="project">
       <div>
         <div class="p-kicker">Playable game &mdash; Godot 4, from scratch</div>
-        <h3>THE DESCENT</h3>
+        <h3>LOOTFALL</h3>
         <p class="lead">
           A co-op arcade dungeon crawl where everything you're carrying is only yours if you make it back
-          out — ten floors down, six races, five classes, built with no art or audio assets.
+          out — ten floors down, seven races and twelve classes, up to sixty-four crawlers per floor,
+          built with no art or audio assets.
         </p>
         <p class="problem">
           Extraction games ask you to gamble, then most abandon it after a run or two. Here the risk decision
           <i>is</i> the game: push deeper for better loot, or bank what you have before death takes the pouch.
         </p>
         <ul class="facts outcome">
-          <li><b>Zero shipped art or audio files</b> — every sound is synthesised at runtime and every image is a real frame from the engine</li>
-          <li><b>Six races, five classes, ten authored floors</b> — abilities rank up through use, with loot, a shop economy, bounties, a vault and achievements</li>
-          <li><b>23 proof frames generated headlessly per build</b> from a self-test harness that asserts combat, floors, bosses, economy and achievements</li>
+          <li><b>No stock or licensed art</b> — every sprite is an original sheet made for this game, and every sound is synthesised at runtime</li>
+          <li><b>Seven races, twelve classes, ten authored floors</b> — abilities rank up through use, with loot, a shop economy, bounties, a vault and achievements; races carry a form/gender axis that changes how they read</li>
+          <li><b>A full proof-frame wall generated headlessly per build</b> from a self-test harness that asserts combat, floors, bosses, economy and achievements</li>
+          <li><b>Live public trailer</b> — every race card and system capture at chagen200.github.io/lootfall</li>
         </ul>
         <details class="deep">
           <summary>Technical Architecture &amp; Deep Dive</summary>
@@ -681,6 +683,7 @@
               <li>Real multiplayer: ENet client/server with authoritative enemy state, remote heroes and a party screen — the same "server owns the truth" pattern as the Eidolon stack</li>
               <li>Ten authored floors with their own theme kits, bosses that enrage and elites; trash combat tuned deliberately easy so the fear sits with elites, bosses and other players</li>
               <li>Extraction economics: carried value scales with depth and death takes the pouch, so the risk decision is the game</li>
+              <li>Host-authoritative 64-player floors with drop modes (fireteams, squads, lone wolves) — the host settles every hit, and sworn pacts can never friendly-fire</li>
             </ul>
             <div class="stack">
               <span class="chip">Godot 4 / GDScript</span><span class="chip">ENet multiplayer</span>
