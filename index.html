@@ -627,7 +627,7 @@
           hold up at scale.
         </p>
         <ul class="facts outcome">
-          <li><b>153 engine files (~51k lines); 225 files / ~85k lines total</b> — single-author, 0-error build across Core / Server / Render3D / Launcher / Tools &amp; UI</li>
+          <li><b>180 engine files (~58k lines); 343 files / ~91k lines with tooling</b> — single-author, 0-error build across Core / Server / Render3D / Launcher / Tools &amp; UI</li>
           <li><b>Playable 3D voxel renderer</b> at a Diablo-angle camera — walkable town, cave and forest with real light falloff and dynamic weather</li>
           <li><b>No stock assets</b> — procedural dungeons, loot and deterministic character portraits generated from the player's own choices</li>
         </ul>
@@ -653,8 +653,11 @@
     </div>
 
     <div class="shot double strip">
-      <figure><img src="assets/eidolon-weather.webp" alt="Dynamic storm weather over the same voxel town — driving rain, wind and darker lighting"><figcaption>Dynamic weather over the live world — rain, snow and storms</figcaption></figure>
-      <figure><img src="assets/eidolon-hudedit.webp" alt="In-game HUD editor listing every panel with move, resize and toggle keys"><figcaption>Built-in HUD editor — drag, resize, toggle and retheme every panel</figcaption></figure>
+      <figure><img src="assets/eidolon-warden.webp" alt="In-game HUD with health and mana orbs, a six-slot ability bar, quest tracker and minimap in a rain-soaked town"><figcaption>Live HUD — orbs, ability bar, quest tracker, minimap; rain is engine weather</figcaption></figure>
+      <figure><img src="assets/eidolon-character.webp" alt="Character panel over the live town with stats, skills and satchel tabs"><figcaption>Character panel — stats, skills and satchel over the live world</figcaption></figure>
+    </div>
+    <div class="shot strip" style="grid-template-columns:1fr;margin-top:12px">
+      <figure><img src="assets/eidolon-hudedit.webp" alt="In-game HUD editor listing every panel with move, resize and toggle keys"><figcaption>HUD editor — every panel movable, resizable, hideable</figcaption></figure>
     </div>
 
     <div class="project">
@@ -663,7 +666,7 @@
         <h3>LOOTFALL</h3>
         <p class="lead">
           A co-op arcade dungeon crawl where everything you're carrying is only yours if you make it back
-          out — ten floors down, eight races and nine classes, up to sixty-four crawlers per floor,
+          out — eighteen floors down, nine races and nine classes, up to sixty-four crawlers per floor,
           built with no art or audio assets.
         </p>
         <p class="problem">
@@ -672,7 +675,8 @@
         </p>
         <ul class="facts outcome">
           <li><b>No stock or licensed art</b> — every sprite is an original sheet made for this game, and every sound is synthesised at runtime</li>
-          <li><b>Eight races, nine classes, ten authored floors</b> — abilities rank up through use, with loot, a shop economy, bounties, a vault and achievements; races carry a form/gender axis that changes how they read</li>
+          <li><b>Nine races, nine classes, eighteen floors</b> — abilities rank up through use, with loot, a shop economy, bounties, a vault and achievements; races carry a form/gender axis that changes how they read</li>
+          <li><b>Every floor is a 20-minute clock</b> — the last five minutes open the way down, the collapse takes anything still down there; clearing floor 10 wins the run and opens the prestige dive</li>
           <li><b>A full proof-frame wall generated headlessly per build</b> from a self-test harness that asserts combat, floors, bosses, economy and achievements</li>
           <li><b>Live public trailer</b> — every race card and system capture at chagen200.github.io/lootfall</li>
         </ul>
@@ -681,7 +685,9 @@
           <div class="deep-body">
             <ul class="facts">
               <li>Real multiplayer: ENet client/server with authoritative enemy state, remote heroes and a party screen — the same "server owns the truth" pattern as the Eidolon stack</li>
-              <li>Ten authored floors with their own theme kits, bosses that enrage and elites; trash combat tuned deliberately easy so the fear sits with elites, bosses and other players</li>
+              <li>Eighteen authored floors with their own theme kits, bosses that enrage and elites; trash combat tuned deliberately easy so the fear sits with elites, bosses and other players</li>
+          <li>The floor clock — a 20-minute fuse per floor: the way down unlocks in the last five minutes, and the collapse at zero takes anything still down there, so every extra room is a bet against the bell</li>
+          <li>Prestige dive — beating floor 10 opens floors 11–18 with tougher scaling for crawlers chasing deeper vaults</li>
               <li>Extraction economics: carried value scales with depth and death takes the pouch, so the risk decision is the game</li>
               <li>Host-authoritative 64-player floors with drop modes (fireteams, squads, lone wolves) — the host settles every hit, and sworn pacts can never friendly-fire</li>
             </ul>
@@ -693,8 +699,8 @@
         </details>
       </div>
       <div class="shot double">
-        <figure><img src="assets/descent-boss.webp" alt="Top-down dungeon crawl: floor boss fight with boss name banner, boss health bar and telegraphed attack text"><figcaption>Floor bosses with their own gates, health bars and enrage phases</figcaption></figure>
-        <figure><img src="assets/descent-shop.webp" alt="Black market panel listing tiered gear with prices and stat effects, carried gold shown top right"><figcaption>Carried gold, carried gear &mdash; spend it now or carry it deeper</figcaption></figure>
+        <figure><img src="assets/lootfall-intake.webp" alt="The intake screen: nine races and nine classes, a form/look axis, host-a-party controls and drop modes"><figcaption>The intake &mdash; nine races, nine classes, a form/look axis, host-a-party and drop modes</figcaption></figure>
+        <figure><img src="assets/lootfall-clock.webp" alt="Floor 3 with the collapse clock at 04:53 and a banner warning the way down is open and anything still down there rides the bell"><figcaption>The floor clock &mdash; the last five minutes open the way down, the collapse takes anything still down there</figcaption></figure>
       </div>
     </div>
 
